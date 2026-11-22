@@ -41,3 +41,13 @@ No project code changed and no additional tests, commits, remotes, data download
 **Work.** Added the Python `evaluation/` module (Binance archive downloader, data-quality report, 2 unit tests) in a Python 3.13 virtual environment (pyenv 3.12 install is broken). Downloaded and validated January 2024 BTCUSDT and ETHUSDT: 744 rows each, no gaps, duplicates or invalid OHLC rows (`evidence/python-starter-2026-09-27.txt`). Redrew the context diagram (`docs/diagrams/context.png`). First commit, pushed to public GitHub repo `ajdeshmukh23/cisc699-crypto-signal-evaluation`; created 10 issues by hard stop. Found a hardcoded JWT fallback secret in the baseline backend (issue #9).
 
 **Assistance.** Claude (Claude Code) assisted with the Python starter, diagram, GitHub setup and documentation.
+
+## November 22 2026 CISC 594 repository and change control
+
+**Context.** No project work was done between September 27 and November 22. This entry starts the CISC 594 record.
+
+**Work.** Created the private GitHub repository `ajdeshmukh23/signal-evaluation-workbench` and imported the September 27 workspace unchanged as the first commit. On branch `docs/cisc594-change-control`: rewrote the README for CISC 594 and its two-version plan, added the change-control process (`CONTRIBUTING.md`), a changelog and a pull request template, and split Python dependencies into core (`requirements.txt`) and Version 2 (`requirements-ml.txt`).
+
+**Verification.** In a fresh Python 3.13 virtual environment with the core requirements, `python -m pytest -q` passed 2 tests. `node src/crypto_eval/cli.js validate config/proposal.example.json` exited 0 on Node 26.9 (the project pins Node 24 in `.nvmrc`). No indicator, backtester or model code exists yet.
+
+**Assistance.** Anthropic Claude drafted the documents and ran the commands under the student's instruction.
