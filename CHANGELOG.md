@@ -8,9 +8,10 @@ All notable changes are listed here. Format based on [Keep a Changelog](https://
 - CISC 594 README with the two-version plan.
 - Change-control process (`CONTRIBUTING.md`), this changelog and a pull request template.
 - `evaluation/requirements-ml.txt` for Version 2 dependencies.
+- CI workflow (#3): Python tests, configuration validator and baseline checksum check on every push and pull request.
 
 ### Changed
-- `evaluation/requirements.txt` now holds only the core dependencies needed for Version 1 and CI.
+- `evaluation/requirements.txt` now holds only the core dependencies needed for Version 1; CI installs from it.
 
 ## Initial import — 2026-11-22
 
