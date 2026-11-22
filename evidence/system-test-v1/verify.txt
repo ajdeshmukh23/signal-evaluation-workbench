@@ -1,0 +1,3 @@
+$ python -m signal_eval.run ../config/runs/v1_system_test.json --offline --verify   (2026-11-22 16:07 CST)
+Reproduced: result SHA-256 32c8673715097b0a1428fd6e647050cd3e50b559b80a8d370d8ae49f5e8f60a5 matches <repo>/results/v1_system_test/results.json
+exit code 0
