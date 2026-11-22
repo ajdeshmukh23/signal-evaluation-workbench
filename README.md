@@ -8,7 +8,7 @@ Retail crypto dashboards show BUY / SELL / HOLD signals but rarely show how thos
 
 | Version | Capability | Status |
 |---|---|---|
-| **v1 — Historical evaluation** | Corrected indicator engine (fixes the baseline MACD signal line), candle-by-candle backtester with fees, slippage and next-candle execution, performance report against buy-and-hold and a moving-average crossover, reproducible run configurations | In progress |
+| **v1 — Historical evaluation** | Corrected indicator engine (fixes the baseline MACD signal line), candle-by-candle backtester with fees, slippage and next-candle execution, performance report against buy-and-hold and a moving-average crossover, reproducible run configurations | Released `v1.0.0` (2026-11-22), see [system test](docs/SYSTEM_TEST_V1.md) |
 | **v2 — Machine-learning signals** | Logistic regression and LightGBM models trained on indicator features (LSTM stretch goal), walk-forward evaluation, ranking against the v1 rule-based signals | Not started |
 
 Each version is built, fully system tested and tagged (`v1.0.0`, `v2.0.0`) before the next begins. `v0.x` tags mark workspace milestones before v1 is complete.
@@ -38,6 +38,15 @@ python -m signal_eval.data BTCUSDT 2024-01   # download one month + quality repo
 ```
 
 Version 2 adds `pip install -r requirements-ml.txt`.
+
+Run an evaluation (downloads monthly data into `data/raw/` on first use):
+
+```sh
+python -m signal_eval.run ../config/runs/v1_system_test.json            # writes results/<name>/results.json and report.md
+python -m signal_eval.run ../config/runs/v1_system_test.json --verify   # rerun and compare the recorded result hash
+```
+
+`python -m pytest` runs 65 unit and integration tests, plus 21 system tests when the real data is cached.
 
 Configuration validator (Node 24):
 

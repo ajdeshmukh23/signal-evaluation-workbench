@@ -1,0 +1,306 @@
+{
+  "config": {
+    "accepted_gaps": [
+      {
+        "end": "2020-02-09 02:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2020-02-09 02:00+00:00"
+      },
+      {
+        "end": "2020-02-19 16:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2020-02-19 12:00+00:00"
+      },
+      {
+        "end": "2020-03-04 10:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2020-03-04 10:00+00:00"
+      },
+      {
+        "end": "2020-04-25 03:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2020-04-25 02:00+00:00"
+      },
+      {
+        "end": "2020-06-28 04:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2020-06-28 02:00+00:00"
+      },
+      {
+        "end": "2020-11-30 06:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2020-11-30 06:00+00:00"
+      },
+      {
+        "end": "2020-12-21 17:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2020-12-21 15:00+00:00"
+      },
+      {
+        "end": "2020-12-25 02:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2020-12-25 02:00+00:00"
+      },
+      {
+        "end": "2021-02-11 04:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2021-02-11 04:00+00:00"
+      },
+      {
+        "end": "2021-03-06 02:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2021-03-06 02:00+00:00"
+      },
+      {
+        "end": "2021-04-20 03:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2021-04-20 02:00+00:00"
+      },
+      {
+        "end": "2021-04-25 07:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2021-04-25 05:00+00:00"
+      },
+      {
+        "end": "2021-08-13 05:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2021-08-13 02:00+00:00"
+      },
+      {
+        "end": "2021-09-29 08:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2021-09-29 07:00+00:00"
+      },
+      {
+        "end": "2023-03-24 13:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2023-03-24 13:00+00:00"
+      }
+    ],
+    "cost_multipliers": [
+      1,
+      2
+    ],
+    "description": "Version 1 system test: all rule-based strategies on BTC and ETH, 2020-2025, 1x and 2x costs.",
+    "end_month": "2025-12",
+    "fee_bps": 10,
+    "fib_window": 288,
+    "interval": "1h",
+    "name": "v1_system_test",
+    "slippage_bps": 5,
+    "start_month": "2020-01",
+    "strategies": [
+      "dashboard_composite",
+      "dashboard_composite_uncorrected",
+      "moving_average_crossover",
+      "buy_and_hold"
+    ],
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT"
+    ]
+  },
+  "config_sha256": "ef997f806befc55c55a16303634f5064078ac71741f61e0a7af0546ff43c3d7c",
+  "environment": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "python": "3.13.12"
+  },
+  "result_sha256": "32c8673715097b0a1428fd6e647050cd3e50b559b80a8d370d8ae49f5e8f60a5",
+  "symbols": {
+    "BTCUSDT": {
+      "candles": 52577,
+      "data_sha256": "6f675eecee977ddc04f4f46565aa3096398bf50981bf2801ffd593d2a730dc11",
+      "quality": {
+        "accepted_missing": 31,
+        "bad_ohlc": 0,
+        "duplicates": 0,
+        "end": "2025-12-31 23:00:00+00:00",
+        "missing_candles": 31,
+        "rows": 52577,
+        "sorted": true,
+        "start": "2020-01-01 00:00:00+00:00",
+        "unaccepted_missing": []
+      },
+      "results": {
+        "buy_and_hold": {
+          "1x": {
+            "directional_accuracy": 0.5081596165550821,
+            "exposure": 0.9999809802765468,
+            "fees_paid": 0.001,
+            "fills": 1,
+            "max_drawdown": -0.7719848663243956,
+            "net_return": 11.194966797508155,
+            "sharpe": 0.9790934897799788
+          },
+          "2x": {
+            "directional_accuracy": 0.5081596165550821,
+            "exposure": 0.9999809802765468,
+            "fees_paid": 0.002,
+            "fills": 1,
+            "max_drawdown": -0.7719848663243956,
+            "net_return": 11.176674329019423,
+            "sharpe": 0.9786952494415091
+          }
+        },
+        "dashboard_composite": {
+          "1x": {
+            "directional_accuracy": 0.49193548387096775,
+            "exposure": 0.5967438233448086,
+            "fees_paid": 2.1146326208192003,
+            "fills": 2552,
+            "max_drawdown": -0.9257786527286158,
+            "net_return": -0.7981045806878584,
+            "sharpe": -0.359274340155927
+          },
+          "2x": {
+            "directional_accuracy": 0.49193548387096775,
+            "exposure": 0.5967438233448086,
+            "fees_paid": 1.5398505440116068,
+            "fills": 2552,
+            "max_drawdown": -0.996637285458796,
+            "net_return": -0.9956249623365072,
+            "sharpe": -1.7493324388798337
+          }
+        },
+        "dashboard_composite_uncorrected": {
+          "1x": {
+            "directional_accuracy": 0.4945982958003652,
+            "exposure": 0.5650950035186488,
+            "fees_paid": 1.9328978662912686,
+            "fills": 1658,
+            "max_drawdown": -0.842555242429482,
+            "net_return": -0.48173350836918816,
+            "sharpe": -0.0378827148589723
+          },
+          "2x": {
+            "directional_accuracy": 0.4945982958003652,
+            "exposure": 0.5650950035186488,
+            "fees_paid": 1.674697474113187,
+            "fills": 1658,
+            "max_drawdown": -0.9796751789745775,
+            "net_return": -0.9570086808922111,
+            "sharpe": -0.9918956695592107
+          }
+        },
+        "moving_average_crossover": {
+          "1x": {
+            "directional_accuracy": 0.49745130858186243,
+            "exposure": 0.5312779352188219,
+            "fees_paid": 1.8750109053308552,
+            "fills": 1267,
+            "max_drawdown": -0.7637359942721402,
+            "net_return": -0.20698599631437242,
+            "sharpe": 0.11349949723226518
+          },
+          "2x": {
+            "directional_accuracy": 0.49745130858186243,
+            "exposure": 0.5312779352188219,
+            "fees_paid": 1.764213973558877,
+            "fills": 1267,
+            "max_drawdown": -0.9485052259523427,
+            "net_return": -0.8816747220333213,
+            "sharpe": -0.6480865432018243
+          }
+        }
+      }
+    },
+    "ETHUSDT": {
+      "candles": 52577,
+      "data_sha256": "c41ed7d7c14e88d3ce480d493a0a9fed317e0021860f687d71ec8532b4ccc05c",
+      "quality": {
+        "accepted_missing": 31,
+        "bad_ohlc": 0,
+        "duplicates": 0,
+        "end": "2025-12-31 23:00:00+00:00",
+        "missing_candles": 31,
+        "rows": 52577,
+        "sorted": true,
+        "start": "2020-01-01 00:00:00+00:00",
+        "unaccepted_missing": []
+      },
+      "results": {
+        "buy_and_hold": {
+          "1x": {
+            "directional_accuracy": 0.507322732805843,
+            "exposure": 0.9999809802765468,
+            "fees_paid": 0.001,
+            "fills": 1,
+            "max_drawdown": -0.813430141271089,
+            "net_return": 22.02463542807629,
+            "sharpe": 1.0527126508786242
+          },
+          "2x": {
+            "directional_accuracy": 0.507322732805843,
+            "exposure": 0.9999809802765468,
+            "fees_paid": 0.002,
+            "fills": 1,
+            "max_drawdown": -0.813430141271089,
+            "net_return": 21.990098440397194,
+            "sharpe": 1.0524039103595773
+          }
+        },
+        "dashboard_composite": {
+          "1x": {
+            "directional_accuracy": 0.48953895313451007,
+            "exposure": 0.5914943796717196,
+            "fees_paid": 5.474485925018199,
+            "fills": 2563,
+            "max_drawdown": -0.9445310338340597,
+            "net_return": -0.51629556253431,
+            "sharpe": 0.08017461217067998
+          },
+          "2x": {
+            "directional_accuracy": 0.48953895313451007,
+            "exposure": 0.5914943796717196,
+            "fees_paid": 3.777483734506414,
+            "fills": 2563,
+            "max_drawdown": -0.9973126911337042,
+            "net_return": -0.9896899083100873,
+            "sharpe": -1.0214123185842936
+          }
+        },
+        "dashboard_composite_uncorrected": {
+          "1x": {
+            "directional_accuracy": 0.4949596774193548,
+            "exposure": 0.5662171672023889,
+            "fees_paid": 13.523825827981714,
+            "fills": 1663,
+            "max_drawdown": -0.8664228709867844,
+            "net_return": 3.1742165308923633,
+            "sharpe": 0.7055113482400025
+          },
+          "2x": {
+            "directional_accuracy": 0.4949596774193548,
+            "exposure": 0.5662171672023889,
+            "fees_paid": 10.419219929277348,
+            "fills": 1663,
+            "max_drawdown": -0.9759675233767828,
+            "net_return": -0.6563294600392549,
+            "sharpe": -0.03790290668281706
+          }
+        },
+        "moving_average_crossover": {
+          "1x": {
+            "directional_accuracy": 0.4974132684114425,
+            "exposure": 0.526637122696236,
+            "fees_paid": 5.5767500376828725,
+            "fills": 1237,
+            "max_drawdown": -0.8017424263343038,
+            "net_return": 1.8559633913850568,
+            "sharpe": 0.5939942869855483
+          },
+          "2x": {
+            "directional_accuracy": 0.4974132684114425,
+            "exposure": 0.526637122696236,
+            "fees_paid": 4.965833218768288,
+            "fills": 1237,
+            "max_drawdown": -0.944381133842512,
+            "net_return": -0.5542286606699702,
+            "sharpe": 0.021418622299755257
+          }
+        }
+      }
+    }
+  }
+}

@@ -6,6 +6,16 @@ All notable changes are listed here. Format based on [Keep a Changelog](https://
 
 Nothing yet.
 
+## [1.0.0] — 2026-11-22
+
+Version 1: historical evaluation of the dashboard's rule-based signals. System test: 86/86 tests passed on real BTCUSDT and ETHUSDT data, 2020–2025 (`docs/SYSTEM_TEST_V1.md`).
+
+### Added
+- Indicator engine porting the dashboard's ten indicators and composite vote, computed per candle from past data only, with the MACD signal-line defect fixed (#6).
+- Backtester: next-candle-open execution, fee and slippage on every fill, ledger, look-ahead guard; metrics: net return, Sharpe, max drawdown, directional accuracy, fills, exposure (#7).
+- Runner: JSON run configurations, data-quality abort, 1× and 2× cost reporting, SHA-256 hashes of inputs and results, `--verify` reproducibility check (#8).
+- System-test configuration `config/runs/v1_system_test.json`, real-data system tests and evidence in `evidence/system-test-v1/` (#9).
+
 ## [0.1.0] — 2026-11-22
 
 Workspace baseline for CISC 594: change control and CI in place. No Version 1 features yet; `v1.0.0` is reserved for the system-tested Version 1.
@@ -25,4 +35,7 @@ Workspace baseline for CISC 594: change control and CI in place. No Version 1 fe
 
 ## Scope changes
 
-None yet. Scope as proposed: BTC/USDT and ETH/USDT, 1-hour candles, 2020–2026.
+- **2026-11-22, requirement FR-3.3 (#8).** "Abort on any missing candle" changed to "abort on any missing candle not listed in the run configuration's `accepted_gaps`, each with a reason". Reason: the real Binance archive has 31 missing hours in 15 exchange-wide outages (2020–2023), so the original requirement could never pass. Unlisted gaps, duplicates, unsorted data and invalid OHLC still abort the run.
+- **2026-11-22, data period.** Version 1 is tested on 2020-01 to 2025-12, the last complete year; the proposal said 2020–2026.
+
+Scope otherwise as proposed: BTC/USDT and ETH/USDT, 1-hour candles.

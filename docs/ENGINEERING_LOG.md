@@ -51,3 +51,13 @@ No project code changed and no additional tests, commits, remotes, data download
 **Verification.** In a fresh Python 3.13 virtual environment with the core requirements, `python -m pytest -q` passed 2 tests. `node src/crypto_eval/cli.js validate config/proposal.example.json` exited 0 on Node 26.9 (the project pins Node 24 in `.nvmrc`). No indicator, backtester or model code exists yet.
 
 **Assistance.** Anthropic Claude drafted the documents and ran the commands under the student's instruction.
+
+## November 22 2026 Version 1 build and system test
+
+**Work.** Built Version 1 through issues #6–#9 on branches `feat/indicator-engine`, `feat/backtester`, `feat/run-config-report` and `release/v1.0.0`: indicator engine with the MACD fix, backtester, runner with data-quality checks and reproducibility hashes, and the system-test configuration.
+
+**Testing.** 86 tests: 65 unit and integration tests, plus 21 system tests on real data (2020–2025, 105,154 candles). Oracles independent of the code under test: a literal port of the dashboard's TypeScript, hand-calculated ledgers, and a second equity formulation. Three injected faults (MACD defect, same-candle fill, missing sell fee) were each caught and then reverted. `--verify` reproduced the result hash. Details in `docs/SYSTEM_TEST_V1.md`.
+
+**Change request.** Requirement FR-3.3 changed after the data-quality check found 31 missing hours in 15 Binance outages; recorded in `CHANGELOG.md` under Scope changes.
+
+**Assistance.** Anthropic Claude wrote the code and tests with the student and ran the checks under the student's instruction.
