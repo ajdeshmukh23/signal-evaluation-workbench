@@ -4,6 +4,12 @@ All notable changes are listed here. Format based on [Keep a Changelog](https://
 
 ## [Unreleased]
 
+Nothing yet.
+
+## [0.1.0] — 2026-11-22
+
+Workspace baseline for CISC 594: change control and CI in place. No Version 1 features yet; `v1.0.0` is reserved for the system-tested Version 1.
+
 ### Added
 - CISC 594 README with the two-version plan.
 - Change-control process (`CONTRIBUTING.md`), this changelog and a pull request template.
