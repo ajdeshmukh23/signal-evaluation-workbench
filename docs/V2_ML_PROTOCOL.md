@@ -43,3 +43,27 @@ For each model and coin:
 4. **Holds up:** a held-out Sharpe of at least half the development Sharpe, a positive net return at 2× costs, and identical results on rerun.
 
 Every result is reported, including criteria not met. Version 1's conclusion applies here too: "ML did not help" is an acceptable finding if that is what the data shows.
+
+## Results
+
+### Step 1: development, 2020–2024 (recorded 2026-11-23, before any 2025 run)
+
+Run `config/runs/v2_ml_dev.json`, result SHA-256 `d6b310ec…b2c5`. Evidence in `evidence/v2-ml/dev_*`. The first ML predictions are in October 2021. At 1× costs:
+
+| Strategy | BTC return | ETH return | Sharpe (BTC / ETH) | Worst drawdown (BTC / ETH) | Fills | Model accuracy (BTC / ETH) |
+|---|---:|---:|---|---|---:|---|
+| ml_logreg_hourly | −100.0% | −100.0% | −4.31 / −3.66 | −100% / −100% | 11,468 | 54.1% / 53.6% (28,510 predictions each) |
+| ml_lgbm_hourly | −100.0% | −100.0% | −6.90 / −5.91 | −100% / −100% | 17,684 | 54.3% / 54.1% |
+| ml_logreg_daily | −49.5% | −54.2% | −0.21 / −0.08 | −76.2% / −83.7% | 994 | 51.6% / 50.6% (1,187 each) |
+| ml_lgbm_daily | −59.7% | −62.3% | −0.34 / −0.20 | −74.3% / −76.6% | 988 | 51.8% / 50.0% |
+| buy_and_hold | +1,202.0% | +2,486.2% | 1.11 / 1.20 | −77.2% / −81.3% | 2 | – |
+| moving_average_crossover | +61.6% | +423.9% | 0.44 / 0.88 | −71.0% / −78.0% | 2,093 | – |
+| momentum_30d_daily (reference) | +1,534.9% | +2,285.8% | 1.45 / 1.34 | −48.2% / −52.8% | 260 | – |
+
+**Checks on the hourly accuracy.** 54% is above the proposal's 53% bar, so it was checked for leakage before recording:
+- **Simple rule:** a trivial "next candle reverses the last one" rule scores 53.7% (BTC) and 53.5% (ETH) on the same predictions. The logistic model agrees with that rule on 63.6% / 62.2% of candles. It has mostly learned short-term reversal, a known microstructure effect, and adds a little.
+- **Shuffled-label control:** a model trained on 2021–2022 with shuffled labels and tested on 2023 scores 51.3% / 50.4%, which is chance. No leakage is indicated.
+
+**Development finding.** The hourly models predict slightly better than chance, but the edge is far smaller than the cost of trading every hour: 11,000–18,000 fills lose everything. The daily models are no better than chance. No ML model came close to buy-and-hold or to the rule-based 30-day momentum strategy.
+
+As pre-registered, all four models go to the held-out run unchanged; there is nothing to select.
