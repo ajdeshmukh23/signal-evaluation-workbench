@@ -16,7 +16,7 @@ def closes(values, start="2024-01-01"):
 
 def test_registry_has_v1_and_new_strategies():
     assert set(bt.V1_STRATEGIES) <= set(bt.STRATEGIES)
-    assert len(bt.STRATEGIES) == 23
+    assert len(bt.RULE_STRATEGIES) == 23 and len(bt.ML_STRATEGIES) == 4 and len(bt.STRATEGIES) == 27
     assert all(f"indicator_{n}" in bt.STRATEGIES for n in bt.INDICATORS)
 
 

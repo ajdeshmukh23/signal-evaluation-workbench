@@ -82,6 +82,14 @@ def validate_config(cfg: dict) -> dict:
                 raise ConfigError(f"period {name!r} starts after it ends")
         except (ValueError, TypeError) as exc:
             raise ConfigError(f"period {name!r} has an invalid date: {exc}") from exc
+    hs = cfg.get("holdout_start")
+    if hs is not None:
+        try:
+            hs_month = pd.Timestamp(hs).strftime("%Y-%m")
+        except (ValueError, TypeError) as exc:
+            raise ConfigError(f"holdout_start is not a date: {exc}") from exc
+        if cfg["end_month"] >= hs_month and cfg.get("protocol_frozen") is not True:
+            raise ConfigError(f"this run would load held-out data from {hs} but protocol_frozen is not true (FR-6.2)")
     for g in cfg.setdefault("accepted_gaps", []):
         if not {"start", "end", "reason"} <= set(g):
             raise ConfigError("each accepted gap needs start, end and reason")
@@ -161,8 +169,15 @@ def evaluate(cfg: dict, offline: bool = False, raw_dir: Path | None = None, keep
             for mult in cfg["cost_multipliers"]:
                 res = bt.run(df, tgt, cfg["fee_bps"] * mult, cfg["slippage_bps"] * mult)
                 m = bt.metrics(df, res)
+                pred = tgt.attrs.get("predictions")
+                if pred is not None:
+                    from . import ml
+                    m["model_accuracy"] = ml.accuracy(pred)
                 if cfg.get("periods"):
                     m["periods"] = {name: bt.metrics(df, res, v["start"], v["end"]) for name, v in cfg["periods"].items()}
+                    if pred is not None:
+                        for name, v in cfg["periods"].items():
+                            m["periods"][name]["model_accuracy"] = ml.accuracy(pred, v["start"], v["end"])
                 per_cost[f"{mult}x"] = m
                 if keep_series:
                     series["equity"].setdefault(strategy, {})[f"{mult}x"] = daily(res.equity)

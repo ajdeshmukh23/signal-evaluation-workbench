@@ -58,4 +58,6 @@ Workspace baseline for CISC 594: change control and CI in place. No Version 1 fe
 - **2026-11-22, requirement FR-3.3 (#8).** "Abort on any missing candle" changed to "abort on any missing candle not listed in the run configuration's `accepted_gaps`, each with a reason". Reason: the real Binance archive has 31 missing hours in 15 exchange-wide outages (2020–2023), so the original requirement could never pass. Unlisted gaps, duplicates, unsorted data and invalid OHLC still abort the run.
 - **2026-11-22, data period.** Version 1 is tested on 2020-01 to 2025-12, the last complete year; the proposal said 2020–2026.
 
+- **2026-11-23, LSTM dropped (#15).** The proposal listed an LSTM as a stretch goal. Version 2 uses logistic regression and LightGBM only; `torch` was removed from `requirements-ml.txt`. Reason: time before the deadline, and the two tree/linear models already answer the proposal's question.
+
 Scope otherwise as proposed: BTC/USDT and ETH/USDT, 1-hour candles.
