@@ -6,6 +6,23 @@ All notable changes are listed here. Format based on [Keep a Changelog](https://
 
 Nothing yet.
 
+## [2.0.0] — 2026-11-23
+
+Version 2: machine-learning signals. System test: `docs/SYSTEM_TEST_V2.md`; protocol and results: `docs/V2_ML_PROTOCOL.md`.
+
+### Added
+- `signal_eval/ml.py` (#15): 35 causal features, hourly and daily labels, quarterly walk-forward training with a label-horizon embargo and `LeakageError`; logistic regression and LightGBM with fixed, deterministic settings. Strategies `ml_logreg_hourly`, `ml_lgbm_hourly`, `ml_logreg_daily`, `ml_lgbm_daily`.
+- Runner: model accuracy per period; refuses held-out data unless the config sets `protocol_frozen` (FR-6.2).
+- 23 ML tests, including a planted-pattern learning test and a random-walk leakage canary. 185 tests in total.
+- Pre-registered development and held-out runs (`config/runs/v2_ml_*.json`); evidence in `evidence/v2-ml/`.
+
+### Result
+- No ML model met the proposal's success criteria. The hourly models' 54% development accuracy (mostly short-term reversal) fell to about 52.6% in 2025 and lost almost everything to trading costs. The daily models were at chance in development and lost money on BTC in 2025. The rule-based 30-day momentum strategy (v1.2.0) remains the best out-of-sample result.
+
+### Changed
+- Empty trade ledgers keep datetime column types.
+- CI installs `requirements-ml.txt`.
+
 ## [1.2.0] — 2026-11-23
 
 ### Added

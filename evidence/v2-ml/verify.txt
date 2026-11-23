@@ -1,0 +1,10 @@
+$ python -m signal_eval.run ../config/runs/v1_system_test.json --offline --verify
+Reproduced: result SHA-256 32c8673715097b0a1428fd6e647050cd3e50b559b80a8d370d8ae49f5e8f60a5 matches <repo>/results/v1_system_test/results.json
+$ python -m signal_eval.run ../config/runs/strategy_search_dev.json --offline --verify
+Reproduced: result SHA-256 f7e48e4204c11cb9acc5afed8c070e2dde08fc4c7b2634132ff27eec2258b316 matches <repo>/results/strategy_search_dev/results.json
+$ python -m signal_eval.run ../config/runs/strategy_search_holdout.json --offline --verify
+Reproduced: result SHA-256 318a1208bcd97b6b4e6005481e969b8984a73d1cec297c2471508999ab3389d8 matches <repo>/results/strategy_search_holdout/results.json
+$ python -m signal_eval.run ../config/runs/v2_ml_dev.json --offline --verify
+Reproduced: result SHA-256 d6b310ec6c9290d3bd0fef672fcbdb7e75809ce255f7c613b96498538b38b2c5 matches <repo>/results/v2_ml_dev/results.json
+$ python -m signal_eval.run ../config/runs/v2_ml_holdout.json --offline --verify
+Reproduced: result SHA-256 82c1a992f98be2d0dc4e1071629f7d4f841648a5b79208996970b294b258e210 matches <repo>/results/v2_ml_holdout/results.json
