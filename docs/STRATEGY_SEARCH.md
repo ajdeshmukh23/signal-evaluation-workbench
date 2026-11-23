@@ -47,3 +47,41 @@ The search is a success only if a selected strategy beats buy-and-hold in the **
 ## Results
 
 Recorded below after each step.
+
+### Step 1: development period, 2020–2024 (recorded 2026-11-23, before any 2025 run)
+
+Run `config/runs/strategy_search_dev.json`, result SHA-256 `f7e48e42…b316`. Evidence in `evidence/strategy-search/dev_*`. Net return and Sharpe at 1× costs, ranked by average net return:
+
+| Strategy | BTC return | ETH return | Avg Sharpe | Worst drawdown (BTC / ETH) | Fills |
+|---|---:|---:|---:|---|---:|
+| momentum_30d_daily | +1,534.9% | +2,285.8% | 1.40 | −48.2% / −52.8% | 260 |
+| **buy_and_hold** | **+1,202.0%** | **+2,486.2%** | **1.16** | **−77.2% / −81.3%** | 2 |
+| above_sma_200d_daily | +793.1% | +2,260.3% | 1.26 | −64.2% / −60.1% | 52 |
+| momentum_90d_daily | +928.9% | +1,271.2% | 1.19 | −57.8% / −69.0% | 128 |
+| above_sma_50d_daily | +1,333.0% | +733.8% | 1.21 | −59.8% / −59.2% | 188 |
+| momentum_180d_daily | +675.5% | +1,244.6% | 1.11 | −67.6% / −60.1% | 92 |
+| above_sma_100d_daily | +1,193.8% | +681.6% | 1.16 | −40.1% / −76.8% | 138 |
+| donchian_20d_10d_daily | +622.2% | +1,136.7% | 1.18 | −55.8% / −47.2% | 122 |
+| sma_cross_50d_200d_daily | +771.7% | +951.0% | 1.10 | −58.2% / −60.1% | 18 |
+| sma_cross_20d_50d_daily | +518.5% | +825.0% | 1.02 | −60.1% / −65.0% | 76 |
+| donchian_55d_20d_daily | +751.5% | +488.6% | 1.10 | −43.4% / −57.6% | 58 |
+| indicator_ma_cross | +180.6% | +575.7% | 0.83 | −66.4% / −76.6% | 1,803 |
+| dashboard_composite_uncorrected | +26.0% | +650.5% | 0.66 | −84.3% / −80.9% | 2,753 |
+| indicator_volume | +130.3% | +404.9% | 0.72 | −64.2% / −68.8% | 1,274 |
+| indicator_obv | +12.2% | +478.3% | 0.59 | −86.3% / −68.9% | 4,045 |
+| moving_average_crossover | +61.6% | +423.9% | 0.66 | −71.0% / −78.0% | 2,093 |
+| dashboard_composite | −52.9% | +0.3% | 0.11 | −87.0% / −89.9% | 4,237 |
+| indicator_ichimoku | −58.3% | +0.0% | 0.06 | −86.0% / −89.7% | 4,354 |
+| indicator_bollinger | −47.8% | −22.9% | 0.12 | −72.1% / −74.9% | 2,134 |
+| indicator_fibonacci | −71.1% | −63.7% | −0.05 | −87.8% / −90.1% | 2,554 |
+| indicator_rsi | −76.7% | −79.7% | −0.30 | −84.3% / −86.2% | 1,942 |
+| indicator_macd | −95.7% | −86.7% | −0.83 | −97.6% / −94.6% | 6,714 |
+| indicator_stochastic | −88.3% | −98.5% | −0.87 | −92.8% / −99.1% | 4,048 |
+
+**Development finding.** No strategy beat buy-and-hold on net return on both coins. 30-day momentum beat it on BTC (+1,535% against +1,202%) but not on ETH (+2,286% against +2,486%). It had a higher Sharpe ratio and a much smaller worst drawdown on both coins. Every hourly dashboard-indicator strategy traded thousands of times and lost most of its value at 2× costs.
+
+**Selection (applying the rules above, unchanged):**
+- **S1, most profitable:** `momentum_30d_daily` (average +1,910.4%).
+- **S2, best Sharpe:** `momentum_30d_daily` again (1.40), so the next-highest average Sharpe is also taken: `above_sma_200d_daily` (1.26).
+
+The held-out run tests `momentum_30d_daily`, `above_sma_200d_daily`, `buy_and_hold` and `dashboard_composite`.
