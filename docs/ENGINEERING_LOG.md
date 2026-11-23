@@ -61,3 +61,11 @@ No project code changed and no additional tests, commits, remotes, data download
 **Change request.** Requirement FR-3.3 changed after the data-quality check found 31 missing hours in 15 Binance outages; recorded in `CHANGELOG.md` under Scope changes.
 
 **Assistance.** Anthropic Claude wrote the code and tests with the student and ran the checks under the student's instruction.
+
+## November 22 2026 results dashboard (v1.1.0)
+
+**Work.** Issue #14 on branch `feat/results-dashboard`: the runner keeps daily close and equity series (excluded from the result hash, so the v1 hash is unchanged) and writes a self-contained `dashboard.html`; `signal_eval/dashboard.py` builds it.
+
+**Testing.** 10 new tests (96 in total, all passing). Checked by hand in a browser at desktop and phone widths, in light and dark mode: symbol, cost and scale controls, hover tooltip, figures against `results.json`, no console errors. Two defects were found and fixed before release: a quoting error that stopped the page script (now covered by a test that parses the script with Node) and an unescaped run name in the page title (found by the escaping test).
+
+**Assistance.** Anthropic Claude wrote the dashboard and tests with the student.

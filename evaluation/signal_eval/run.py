@@ -125,7 +125,14 @@ def canonical(obj) -> str:
     return json.dumps(obj, sort_keys=True, separators=(",", ":"), allow_nan=True)
 
 
-def evaluate(cfg: dict, offline: bool = False, raw_dir: Path | None = None) -> dict:
+def daily(series: pd.Series) -> list:
+    """Last value of each UTC day, rounded for display (dashboard series only, not hashed)."""
+    return [float(f"{v:.6g}") for v in series.resample("1D").last().dropna()]
+
+
+def evaluate(cfg: dict, offline: bool = False, raw_dir: Path | None = None, keep_series: bool = False) -> dict:
+    """Run every strategy at every cost level. With ``keep_series`` the result also holds
+    daily close and equity series under ``series``; they are excluded from the result hash."""
     raw_dir = raw_dir or data_mod.RAW_DIR
     cfg = validate_config(dict(cfg))
     out = {"config": cfg, "config_sha256": hashlib.sha256(canonical(cfg).encode()).hexdigest(),
@@ -136,14 +143,21 @@ def evaluate(cfg: dict, offline: bool = False, raw_dir: Path | None = None) -> d
         rep = quality_check(sym, df, cfg)
         ind.check_indicators(ind.macd(df["close"]))
         sym_out = {"data_sha256": frame_hash(df), "quality": rep, "candles": len(df), "results": {}}
+        if keep_series:
+            days = df["close"].resample("1D").last().dropna().index
+            series = {"dates": [d.strftime("%Y-%m-%d") for d in days], "close": daily(df["close"]), "equity": {}}
         for strategy in cfg["strategies"]:
             tgt = bt.target_position(df, strategy, fib_window=cfg["fib_window"])
             per_cost = {}
             for mult in cfg["cost_multipliers"]:
                 res = bt.run(df, tgt, cfg["fee_bps"] * mult, cfg["slippage_bps"] * mult)
                 per_cost[f"{mult}x"] = bt.metrics(df, res)
+                if keep_series:
+                    series["equity"].setdefault(strategy, {})[f"{mult}x"] = daily(res.equity)
             sym_out["results"][strategy] = per_cost
         out["symbols"][sym] = sym_out
+        if keep_series:
+            out.setdefault("series", {})[sym] = series
     out["result_sha256"] = hashlib.sha256(canonical({s: v["results"] for s, v in out["symbols"].items()}).encode()).hexdigest()
     return out
 
@@ -184,7 +198,7 @@ def main(argv=None) -> int:
     try:
         cfg = json.loads(args.config.read_text())
         out_dir = args.out or RESULTS_DIR / str(cfg.get("name", "unnamed"))
-        result = evaluate(cfg, offline=args.offline, raw_dir=args.data_dir)
+        result = evaluate(cfg, offline=args.offline, raw_dir=args.data_dir, keep_series=not args.verify)
     except DataQualityError as exc:
         out_dir.mkdir(parents=True, exist_ok=True)
         path = out_dir / f"data_quality_{exc.symbol}.json"
@@ -208,10 +222,14 @@ def main(argv=None) -> int:
         print(f"Reproduced: result SHA-256 {result['result_sha256']} matches {recorded}")
         return 0
 
+    from . import dashboard
     out_dir.mkdir(parents=True, exist_ok=True)
+    series = result.pop("series")
     recorded.write_text(json.dumps(result, indent=2, sort_keys=True))
+    (out_dir / "series.json").write_text(json.dumps(series, separators=(",", ":")))
     (out_dir / "report.md").write_text(report_markdown(result))
-    print(f"Wrote {recorded} and report.md (result SHA-256 {result['result_sha256']})")
+    (out_dir / "dashboard.html").write_text(dashboard.build(result, series))
+    print(f"Wrote {recorded}, series.json, report.md and dashboard.html (result SHA-256 {result['result_sha256']})")
     return 0
 
 

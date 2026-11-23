@@ -6,6 +6,15 @@ All notable changes are listed here. Format based on [Keep a Changelog](https://
 
 Nothing yet.
 
+## [1.1.0] — 2026-11-22
+
+### Added
+- Results dashboard (#14): every run writes `series.json` (daily close and equity, excluded from the result hash) and a self-contained `dashboard.html` with equity and drawdown charts, metrics at 1× and 2× costs, and data-quality and hash details. `python -m signal_eval.dashboard <results dir>` rebuilds it.
+- Tests for the dashboard, including a check that the page's script parses and that run names are escaped.
+
+### Fixed
+- Found by the new tests before release: a run name containing `</script>` was not escaped in the page title.
+
 ## [1.0.0] — 2026-11-22
 
 Version 1: historical evaluation of the dashboard's rule-based signals. System test: 86/86 tests passed on real BTCUSDT and ETHUSDT data, 2020–2025 (`docs/SYSTEM_TEST_V1.md`).
