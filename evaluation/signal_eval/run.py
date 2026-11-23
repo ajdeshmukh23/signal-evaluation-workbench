@@ -73,6 +73,15 @@ def validate_config(cfg: dict) -> dict:
     fw = cfg.setdefault("fib_window", ind.DEFAULT_FIB_WINDOW)
     if not isinstance(fw, int) or isinstance(fw, bool) or fw < 20:
         raise ConfigError("fib_window must be an integer >= 20")
+    periods = cfg.get("periods", {})
+    if not isinstance(periods, dict) or any(not isinstance(v, dict) or not {"start", "end"} <= set(v) for v in periods.values()):
+        raise ConfigError("periods must map a name to {start, end}")
+    for name, v in periods.items():
+        try:
+            if pd.Timestamp(v["start"]) > pd.Timestamp(v["end"]):
+                raise ConfigError(f"period {name!r} starts after it ends")
+        except (ValueError, TypeError) as exc:
+            raise ConfigError(f"period {name!r} has an invalid date: {exc}") from exc
     for g in cfg.setdefault("accepted_gaps", []):
         if not {"start", "end", "reason"} <= set(g):
             raise ConfigError("each accepted gap needs start, end and reason")
@@ -151,7 +160,10 @@ def evaluate(cfg: dict, offline: bool = False, raw_dir: Path | None = None, keep
             per_cost = {}
             for mult in cfg["cost_multipliers"]:
                 res = bt.run(df, tgt, cfg["fee_bps"] * mult, cfg["slippage_bps"] * mult)
-                per_cost[f"{mult}x"] = bt.metrics(df, res)
+                m = bt.metrics(df, res)
+                if cfg.get("periods"):
+                    m["periods"] = {name: bt.metrics(df, res, v["start"], v["end"]) for name, v in cfg["periods"].items()}
+                per_cost[f"{mult}x"] = m
                 if keep_series:
                     series["equity"].setdefault(strategy, {})[f"{mult}x"] = daily(res.equity)
             sym_out["results"][strategy] = per_cost
@@ -183,6 +195,15 @@ def report_markdown(result: dict) -> str:
                              f"{m['max_drawdown']:.1%} | {m['directional_accuracy']:.1%} | {m['fills']} | "
                              f"{m['exposure']:.0%} |")
         lines.append("")
+        for period, rng in result["config"].get("periods", {}).items():
+            lines += [f"### {sym}: {period} ({rng['start']} to {rng['end']})", "",
+                      "| Strategy | Costs | Net return | Sharpe | Max drawdown | Fills |", "|---|---|---:|---:|---:|---:|"]
+            for strategy, per in s["results"].items():
+                for cost, m in per.items():
+                    p = m["periods"][period]
+                    lines.append(f"| {strategy} | {cost} | {p['net_return']:+.1%} | {p['sharpe']:.2f} | "
+                                 f"{p['max_drawdown']:.1%} | {p['fills']} |")
+            lines.append("")
     return "\n".join(lines)
 
 

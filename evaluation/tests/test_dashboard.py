@@ -47,7 +47,7 @@ def test_embedded_data_matches_results(evaluated):
     series = evaluated.pop("series")
     data = embedded(dashboard.build(evaluated, series))
     assert data["result_sha256"] == evaluated["result_sha256"]
-    assert data["symbols"][SYM]["results"] == json.loads(json.dumps(evaluated["symbols"][SYM]["results"]))
+    assert data["symbols"][SYM]["results"] == dashboard.clean(evaluated["symbols"][SYM]["results"])
     assert data["series"] == series
 
 
