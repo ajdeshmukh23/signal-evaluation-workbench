@@ -1,0 +1,120 @@
+{
+  "name": "strategy_search_dev",
+  "description": "Strategy search, development period only (2020-2024). See docs/STRATEGY_SEARCH.md. Loads no 2025 data.",
+  "symbols": [
+    "BTCUSDT",
+    "ETHUSDT"
+  ],
+  "interval": "1h",
+  "start_month": "2020-01",
+  "end_month": "2024-12",
+  "strategies": [
+    "dashboard_composite",
+    "dashboard_composite_uncorrected",
+    "moving_average_crossover",
+    "buy_and_hold",
+    "indicator_rsi",
+    "indicator_ma_cross",
+    "indicator_macd",
+    "indicator_bollinger",
+    "indicator_volume",
+    "indicator_stochastic",
+    "indicator_fibonacci",
+    "indicator_ichimoku",
+    "indicator_obv",
+    "sma_cross_20d_50d_daily",
+    "sma_cross_50d_200d_daily",
+    "above_sma_50d_daily",
+    "above_sma_100d_daily",
+    "above_sma_200d_daily",
+    "donchian_20d_10d_daily",
+    "donchian_55d_20d_daily",
+    "momentum_30d_daily",
+    "momentum_90d_daily",
+    "momentum_180d_daily"
+  ],
+  "fee_bps": 10,
+  "slippage_bps": 5,
+  "cost_multipliers": [
+    1,
+    2
+  ],
+  "fib_window": 288,
+  "accepted_gaps": [
+    {
+      "start": "2020-02-09 02:00+00:00",
+      "end": "2020-02-09 02:00+00:00",
+      "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22"
+    },
+    {
+      "start": "2020-02-19 12:00+00:00",
+      "end": "2020-02-19 16:00+00:00",
+      "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22"
+    },
+    {
+      "start": "2020-03-04 10:00+00:00",
+      "end": "2020-03-04 10:00+00:00",
+      "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22"
+    },
+    {
+      "start": "2020-04-25 02:00+00:00",
+      "end": "2020-04-25 03:00+00:00",
+      "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22"
+    },
+    {
+      "start": "2020-06-28 02:00+00:00",
+      "end": "2020-06-28 04:00+00:00",
+      "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22"
+    },
+    {
+      "start": "2020-11-30 06:00+00:00",
+      "end": "2020-11-30 06:00+00:00",
+      "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22"
+    },
+    {
+      "start": "2020-12-21 15:00+00:00",
+      "end": "2020-12-21 17:00+00:00",
+      "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22"
+    },
+    {
+      "start": "2020-12-25 02:00+00:00",
+      "end": "2020-12-25 02:00+00:00",
+      "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22"
+    },
+    {
+      "start": "2021-02-11 04:00+00:00",
+      "end": "2021-02-11 04:00+00:00",
+      "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22"
+    },
+    {
+      "start": "2021-03-06 02:00+00:00",
+      "end": "2021-03-06 02:00+00:00",
+      "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22"
+    },
+    {
+      "start": "2021-04-20 02:00+00:00",
+      "end": "2021-04-20 03:00+00:00",
+      "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22"
+    },
+    {
+      "start": "2021-04-25 05:00+00:00",
+      "end": "2021-04-25 07:00+00:00",
+      "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22"
+    },
+    {
+      "start": "2021-08-13 02:00+00:00",
+      "end": "2021-08-13 05:00+00:00",
+      "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22"
+    },
+    {
+      "start": "2021-09-29 07:00+00:00",
+      "end": "2021-09-29 08:00+00:00",
+      "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22"
+    },
+    {
+      "start": "2023-03-24 13:00+00:00",
+      "end": "2023-03-24 13:00+00:00",
+      "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22"
+    }
+  ]
+}

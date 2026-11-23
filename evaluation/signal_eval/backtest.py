@@ -20,23 +20,94 @@ import pandas as pd
 from . import indicators as ind
 
 HOURS_PER_YEAR = 24 * 365
-STRATEGIES = ("dashboard_composite", "dashboard_composite_uncorrected", "moving_average_crossover", "buy_and_hold")
+DAY = 24                       # candles per day for 1-hour data
+
+# Original Version 1 strategies; their results must stay unchanged.
+V1_STRATEGIES = ("dashboard_composite", "dashboard_composite_uncorrected", "moving_average_crossover", "buy_and_hold")
+INDICATORS = ("rsi", "ma_cross", "macd", "bollinger", "volume", "stochastic", "fibonacci", "ichimoku", "obv")
+
+
+def hold_signal(sig: pd.Series) -> pd.Series:
+    """+1 -> long, -1 -> flat, 0 -> keep the current position; flat before the first signal."""
+    pos = sig.replace({ind.NEUTRAL: np.nan}).map({ind.BUY: 1.0, ind.SELL: 0.0})
+    return pos.ffill().fillna(0.0)
+
+
+def once_a_day(pos: pd.Series) -> pd.Series:
+    """Only act on the target set at the last candle of each UTC day (23:00); hold it until the next one."""
+    return pos.where(pos.index.hour == 23).ffill().fillna(0.0)
+
+
+def _composite(df, fw, defect=False):
+    return hold_signal(ind.composite(ind.votes(df, fib_window=fw, macd_baseline_defect=defect)))
+
+
+def _indicator(name):
+    return lambda df, fw: hold_signal(ind.votes(df, fib_window=fw)[name])
+
+
+def _sma_cross(fast, slow):
+    def f(df, fw):
+        a, b = df["close"].rolling(fast).mean(), df["close"].rolling(slow).mean()
+        return (a > b).astype(float).where(b.notna(), 0.0)
+    return f
+
+
+def _above_sma(n):
+    def f(df, fw):
+        m = df["close"].rolling(n).mean()
+        return (df["close"] > m).astype(float).where(m.notna(), 0.0)
+    return f
+
+
+def _donchian(entry, exit_):
+    def f(df, fw):
+        hi = df["high"].shift(1).rolling(entry).max()       # previous candles only
+        lo = df["low"].shift(1).rolling(exit_).min()
+        sig = pd.Series(ind.NEUTRAL, index=df.index)
+        sig[df["close"] < lo] = ind.SELL
+        sig[df["close"] > hi] = ind.BUY
+        return hold_signal(sig.where(hi.notna() & lo.notna(), ind.NEUTRAL))
+    return f
+
+
+def _tsmom(n):
+    def f(df, fw):
+        past = df["close"].shift(n)
+        return (df["close"] > past).astype(float).where(past.notna(), 0.0)
+    return f
+
+
+def _daily(fn):
+    return lambda df, fw: once_a_day(fn(df, fw))
+
+
+# name -> function(df, fib_window) returning the target position at each close.
+REGISTRY = {
+    "dashboard_composite": lambda df, fw: _composite(df, fw),
+    "dashboard_composite_uncorrected": lambda df, fw: _composite(df, fw, defect=True),
+    "moving_average_crossover": lambda df, fw: _sma_cross(20, 50)(df, fw),
+    "buy_and_hold": lambda df, fw: pd.Series(1.0, index=df.index),
+    **{f"indicator_{n}": _indicator(n) for n in INDICATORS},
+    "sma_cross_20d_50d_daily": _daily(_sma_cross(20 * DAY, 50 * DAY)),
+    "sma_cross_50d_200d_daily": _daily(_sma_cross(50 * DAY, 200 * DAY)),
+    "above_sma_50d_daily": _daily(_above_sma(50 * DAY)),
+    "above_sma_100d_daily": _daily(_above_sma(100 * DAY)),
+    "above_sma_200d_daily": _daily(_above_sma(200 * DAY)),
+    "donchian_20d_10d_daily": _daily(_donchian(20 * DAY, 10 * DAY)),
+    "donchian_55d_20d_daily": _daily(_donchian(55 * DAY, 20 * DAY)),
+    "momentum_30d_daily": _daily(_tsmom(30 * DAY)),
+    "momentum_90d_daily": _daily(_tsmom(90 * DAY)),
+    "momentum_180d_daily": _daily(_tsmom(180 * DAY)),
+}
+STRATEGIES = tuple(REGISTRY)
 
 
 def target_position(df: pd.DataFrame, strategy: str, fib_window: int = ind.DEFAULT_FIB_WINDOW) -> pd.Series:
     """Target position decided at each candle's close, from candles 0..t only."""
-    if strategy in ("dashboard_composite", "dashboard_composite_uncorrected"):
-        defect = strategy == "dashboard_composite_uncorrected"
-        sig = ind.composite(ind.votes(df, fib_window=fib_window, macd_baseline_defect=defect))
-        # BUY -> long, SELL -> flat, NEUTRAL -> keep the current position.
-        pos = sig.replace({ind.NEUTRAL: np.nan}).map({ind.BUY: 1.0, ind.SELL: 0.0})
-        return pos.ffill().fillna(0.0)
-    if strategy == "moving_average_crossover":
-        ma20, ma50 = df["close"].rolling(20).mean(), df["close"].rolling(50).mean()
-        return (ma20 > ma50).astype(float).where(ma50.notna(), 0.0)
-    if strategy == "buy_and_hold":
-        return pd.Series(1.0, index=df.index)
-    raise ValueError(f"unknown strategy {strategy!r}; expected one of {STRATEGIES}")
+    if strategy not in REGISTRY:
+        raise ValueError(f"unknown strategy {strategy!r}; expected one of {STRATEGIES}")
+    return REGISTRY[strategy](df, fib_window)
 
 
 @dataclass
@@ -91,23 +162,41 @@ def check_fills(ledger: pd.DataFrame) -> None:
         raise ValueError(f"look-ahead: fill at {row.fill_time} is not after its signal at {row.signal_time}")
 
 
-def metrics(df: pd.DataFrame, res: Result) -> dict:
-    eq = res.equity
-    rets = eq.pct_change().dropna()
+def metrics(df: pd.DataFrame, res: Result, start=None, end=None) -> dict:
+    """Metrics over the whole run, or over candles start..end (inclusive).
+
+    For a window, equity is rescaled to 1.0 at the close before the window, the
+    position held going in is kept, and only fills inside the window count.
+    """
+    t = df.index
+
+    def utc(x):
+        ts = pd.Timestamp(x)
+        return ts.tz_localize("UTC") if ts.tzinfo is None else ts.tz_convert("UTC")
+    mask = np.ones(len(df), bool) if start is None and end is None else (t >= utc(start)) & (t <= utc(end))
+    rows = np.flatnonzero(mask)
+    if not len(rows):
+        raise ValueError(f"no candles between {start} and {end}")
+    i0 = rows[0]
+    base = float(res.equity.iloc[i0 - 1]) if i0 > 0 else 1.0
+    eq = res.equity.iloc[rows] / base
+    rets = (eq.pct_change() if i0 == 0 else res.equity.iloc[np.r_[i0 - 1, rows]].pct_change()).dropna()
     sd = rets.std(ddof=1)
     sharpe = float(rets.mean() / sd * np.sqrt(HOURS_PER_YEAR)) if sd > 0 else float("nan")
-    drawdown = float((eq / eq.cummax() - 1).min())
+    drawdown = float((eq / np.maximum(eq.cummax(), 1.0 if i0 > 0 else 0.0) - 1).min())
     # Directional accuracy: does the target at close t match the direction of
     # candle t+1 (the candle the position is held through)?
     up_next = (df["close"] > df["open"]).shift(-1)
-    called = res.target.iloc[:-1]
-    accuracy = float(((called == 1.0) == up_next.iloc[:-1].astype(bool)).mean())
+    called_rows = rows[rows < len(df) - 1]
+    called = res.target.iloc[called_rows]
+    accuracy = float(((called == 1.0).to_numpy() == up_next.iloc[called_rows].astype(bool).to_numpy()).mean())
+    led = res.ledger[(res.ledger["fill_time"] >= t[i0]) & (res.ledger["fill_time"] <= t[rows[-1]])]
     return {
         "net_return": float(eq.iloc[-1] - 1.0),
         "sharpe": sharpe,
         "max_drawdown": drawdown,
         "directional_accuracy": accuracy,
-        "fills": int(len(res.ledger)),
-        "exposure": float(res.position.mean()),
-        "fees_paid": float(res.ledger["fee"].sum()) if len(res.ledger) else 0.0,
+        "fills": int(len(led)),
+        "exposure": float(res.position.iloc[rows].mean()),
+        "fees_paid": float(led["fee"].sum() / base) if len(led) else 0.0,
     }
