@@ -79,3 +79,15 @@ No project code changed and no additional tests, commits, remotes, data download
 **Result.** 30-day momentum (daily) beat buy-and-hold in the held-out 2025 year on both coins at 1× costs, but not on BTC at 2× costs; caveats in the search document. A wrong sentence in the development write-up was corrected in place with a dated note.
 
 **Assistance.** Anthropic Claude wrote the code, tests and analysis with the student.
+
+## November 23 2026 Version 2: machine-learning signals (v2.0.0)
+
+**Work.** Issues #15 and #16 on branch `feat/ml-signals`: `signal_eval/ml.py` (features, labels, quarterly walk-forward, leakage check), four ML strategies, model-accuracy reporting and a held-out guard in the runner, CI installing the ML requirements. The LSTM stretch goal was dropped and recorded as a scope change.
+
+**Protocol.** `docs/V2_ML_PROTOCOL.md` was pushed before the development run (`60b89d0`); the development results and frozen held-out config were pushed before 2025 was evaluated (`9812ff5`). The protocol discloses one earlier sanity run on BTC 2020–2024 and that real-data invariant tests touched 2025 without any performance figures being viewed.
+
+**Testing.** 185 tests pass, including 23 new ML tests (planted-pattern learning, random-walk leakage canary, fold spy, determinism, prefix invariance, held-out guard). All five saved runs reproduce. Extra checks: a reversal rule explains the hourly accuracy; a shuffled-label control scores at chance; the development period inside the held-out run matches the development run exactly.
+
+**Result.** No ML model met the success criteria (`docs/SYSTEM_TEST_V2.md`).
+
+**Assistance.** Anthropic Claude wrote the code, tests and analysis with the student.

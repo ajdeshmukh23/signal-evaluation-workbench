@@ -1,0 +1,1362 @@
+{
+  "config": {
+    "accepted_gaps": [
+      {
+        "end": "2020-02-09 02:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2020-02-09 02:00+00:00"
+      },
+      {
+        "end": "2020-02-19 16:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2020-02-19 12:00+00:00"
+      },
+      {
+        "end": "2020-03-04 10:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2020-03-04 10:00+00:00"
+      },
+      {
+        "end": "2020-04-25 03:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2020-04-25 02:00+00:00"
+      },
+      {
+        "end": "2020-06-28 04:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2020-06-28 02:00+00:00"
+      },
+      {
+        "end": "2020-11-30 06:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2020-11-30 06:00+00:00"
+      },
+      {
+        "end": "2020-12-21 17:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2020-12-21 15:00+00:00"
+      },
+      {
+        "end": "2020-12-25 02:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2020-12-25 02:00+00:00"
+      },
+      {
+        "end": "2021-02-11 04:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2021-02-11 04:00+00:00"
+      },
+      {
+        "end": "2021-03-06 02:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2021-03-06 02:00+00:00"
+      },
+      {
+        "end": "2021-04-20 03:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2021-04-20 02:00+00:00"
+      },
+      {
+        "end": "2021-04-25 07:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2021-04-25 05:00+00:00"
+      },
+      {
+        "end": "2021-08-13 05:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2021-08-13 02:00+00:00"
+      },
+      {
+        "end": "2021-09-29 08:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2021-09-29 07:00+00:00"
+      },
+      {
+        "end": "2023-03-24 13:00+00:00",
+        "reason": "Hours missing from the Binance archive for both BTCUSDT and ETHUSDT (exchange outage); found by the data-quality check on 2026-11-22",
+        "start": "2023-03-24 13:00+00:00"
+      }
+    ],
+    "cost_multipliers": [
+      1,
+      2
+    ],
+    "description": "Version 2 held-out run (docs/V2_ML_PROTOCOL.md): 2020-2025, development and held-out 2025 reported separately. Run once.",
+    "end_month": "2025-12",
+    "fee_bps": 10,
+    "fib_window": 288,
+    "holdout_start": "2025-01-01",
+    "interval": "1h",
+    "name": "v2_ml_holdout",
+    "periods": {
+      "development": {
+        "end": "2024-12-31 23:00+00:00",
+        "start": "2020-01-01 00:00+00:00"
+      },
+      "holdout": {
+        "end": "2025-12-31 23:00+00:00",
+        "start": "2025-01-01 00:00+00:00"
+      }
+    },
+    "protocol_frozen": true,
+    "slippage_bps": 5,
+    "start_month": "2020-01",
+    "strategies": [
+      "ml_logreg_hourly",
+      "ml_lgbm_hourly",
+      "ml_logreg_daily",
+      "ml_lgbm_daily",
+      "buy_and_hold",
+      "moving_average_crossover",
+      "dashboard_composite",
+      "momentum_30d_daily"
+    ],
+    "symbols": [
+      "BTCUSDT",
+      "ETHUSDT"
+    ]
+  },
+  "config_sha256": "fbedac149ca63e15863af6706f22f6f7e5e97c123acbe83ddb80bc674b08ee5d",
+  "environment": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "python": "3.13.12"
+  },
+  "result_sha256": "82c1a992f98be2d0dc4e1071629f7d4f841648a5b79208996970b294b258e210",
+  "symbols": {
+    "BTCUSDT": {
+      "candles": 52577,
+      "data_sha256": "6f675eecee977ddc04f4f46565aa3096398bf50981bf2801ffd593d2a730dc11",
+      "quality": {
+        "accepted_missing": 31,
+        "bad_ohlc": 0,
+        "duplicates": 0,
+        "end": "2025-12-31 23:00:00+00:00",
+        "missing_candles": 31,
+        "rows": 52577,
+        "sorted": true,
+        "start": "2020-01-01 00:00:00+00:00",
+        "unaccepted_missing": []
+      },
+      "results": {
+        "buy_and_hold": {
+          "1x": {
+            "directional_accuracy": 0.5081596165550821,
+            "exposure": 0.9999809802765468,
+            "fees_paid": 0.001,
+            "fills": 1,
+            "max_drawdown": -0.7719848663243956,
+            "net_return": 11.194966797508155,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.509117465823767,
+                "exposure": 0.9999771778077002,
+                "fees_paid": 0.001,
+                "fills": 1,
+                "max_drawdown": -0.7719848663243956,
+                "net_return": 12.019730612254568,
+                "sharpe": 1.110293396130937
+              },
+              "holdout": {
+                "directional_accuracy": 0.5033679643794954,
+                "exposure": 1.0,
+                "fees_paid": 0.0,
+                "fills": 0,
+                "max_drawdown": -0.3476147116470142,
+                "net_return": -0.06334722578438912,
+                "sharpe": 0.07501364948668306
+              }
+            },
+            "sharpe": 0.9790934897799788
+          },
+          "2x": {
+            "directional_accuracy": 0.5081596165550821,
+            "exposure": 0.9999809802765468,
+            "fees_paid": 0.002,
+            "fills": 1,
+            "max_drawdown": -0.7719848663243956,
+            "net_return": 11.176674329019423,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.509117465823767,
+                "exposure": 0.9999771778077002,
+                "fees_paid": 0.002,
+                "fills": 1,
+                "max_drawdown": -0.7719848663243956,
+                "net_return": 12.00020099680657,
+                "sharpe": 1.1098378447874189
+              },
+              "holdout": {
+                "directional_accuracy": 0.5033679643794954,
+                "exposure": 1.0,
+                "fees_paid": 0.0,
+                "fills": 0,
+                "max_drawdown": -0.3476147116470143,
+                "net_return": -0.06334722578438912,
+                "sharpe": 0.07501364948666411
+              }
+            },
+            "sharpe": 0.9786952494415091
+          }
+        },
+        "dashboard_composite": {
+          "1x": {
+            "directional_accuracy": 0.49193548387096775,
+            "exposure": 0.5967438233448086,
+            "fees_paid": 2.1146326208192003,
+            "fills": 2552,
+            "max_drawdown": -0.9257786527286158,
+            "net_return": -0.7981045806878584,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.4927995983294155,
+                "exposure": 0.5952712417554831,
+                "fees_paid": 1.9649868872570193,
+                "fills": 2103,
+                "max_drawdown": -0.8695193123680105,
+                "net_return": -0.5288034938896482,
+                "sharpe": -0.08046901462858855
+              },
+              "holdout": {
+                "directional_accuracy": 0.4876127411805001,
+                "exposure": 0.6041095890410959,
+                "fees_paid": 0.3175866790640736,
+                "fills": 449,
+                "max_drawdown": -0.6036712495535219,
+                "net_return": -0.5715260688608359,
+                "sharpe": -2.316078518404419
+              }
+            },
+            "sharpe": -0.359274340155927
+          },
+          "2x": {
+            "directional_accuracy": 0.49193548387096775,
+            "exposure": 0.5967438233448086,
+            "fees_paid": 1.5398505440116068,
+            "fills": 2552,
+            "max_drawdown": -0.996637285458796,
+            "net_return": -0.9956249623365072,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.4927995983294155,
+                "exposure": 0.5952712417554831,
+                "fees_paid": 1.5302335506994762,
+                "fills": 2103,
+                "max_drawdown": -0.984613090536612,
+                "net_return": -0.9799622986977842,
+                "sharpe": -1.4007758569979407
+              },
+              "holdout": {
+                "directional_accuracy": 0.4876127411805001,
+                "exposure": 0.6041095890410959,
+                "fees_paid": 0.4799449381485272,
+                "fills": 449,
+                "max_drawdown": -0.7949055026685548,
+                "net_return": -0.7816597025024536,
+                "sharpe": -4.244326076806471
+              }
+            },
+            "sharpe": -1.7493324388798337
+          }
+        },
+        "ml_lgbm_daily": {
+          "1x": {
+            "directional_accuracy": 0.4976605295191722,
+            "exposure": 0.40763071304943227,
+            "fees_paid": 0.3396281970392967,
+            "fills": 658,
+            "max_drawdown": -0.749975172593166,
+            "model_accuracy": {
+              "accuracy": 0.5141752577319587,
+              "predictions": 1552,
+              "share_up": 0.49677835051546393
+            },
+            "net_return": -0.6583862988884707,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.4967250154049798,
+                "exposure": 0.384508295866901,
+                "fees_paid": 0.27188077396075366,
+                "fills": 491,
+                "max_drawdown": -0.7433034157469299,
+                "model_accuracy": {
+                  "accuracy": 0.5176767676767676,
+                  "predictions": 1188,
+                  "share_up": 0.4957912457912458
+                },
+                "net_return": -0.5972808277419341,
+                "sharpe": -0.3359340359703628
+              },
+              "holdout": {
+                "directional_accuracy": 0.5023404498230392,
+                "exposure": 0.5232876712328767,
+                "fees_paid": 0.16822497597688238,
+                "fills": 167,
+                "max_drawdown": -0.32060365189460116,
+                "model_accuracy": {
+                  "accuracy": 0.5027472527472527,
+                  "predictions": 364,
+                  "share_up": 0.5
+                },
+                "net_return": -0.15173221280704152,
+                "sharpe": -0.34520921389227477
+              }
+            },
+            "sharpe": -0.33719870848195005
+          },
+          "2x": {
+            "directional_accuracy": 0.4976605295191722,
+            "exposure": 0.40763071304943227,
+            "fees_paid": 0.4654248115571269,
+            "fills": 658,
+            "max_drawdown": -0.9019685291672118,
+            "model_accuracy": {
+              "accuracy": 0.5141752577319587,
+              "predictions": 1552,
+              "share_up": 0.49677835051546393
+            },
+            "net_return": -0.8728087524424633,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.4967250154049798,
+                "exposure": 0.384508295866901,
+                "fees_paid": 0.4081095552389655,
+                "fills": 491,
+                "max_drawdown": -0.8613048022239389,
+                "model_accuracy": {
+                  "accuracy": 0.5176767676767676,
+                  "predictions": 1188,
+                  "share_up": 0.4957912457912458
+                },
+                "net_return": -0.8073255339742443,
+                "sharpe": -0.7495567395711032
+              },
+              "holdout": {
+                "directional_accuracy": 0.5023404498230392,
+                "exposure": 0.5232876712328767,
+                "fees_paid": 0.2974719873389958,
+                "fills": 167,
+                "max_drawdown": -0.3769030256103506,
+                "model_accuracy": {
+                  "accuracy": 0.5027472527472527,
+                  "predictions": 364,
+                  "share_up": 0.5
+                },
+                "net_return": -0.339864538456619,
+                "sharpe": -1.1101652305349237
+              }
+            },
+            "sharpe": -0.8051307353514882
+          }
+        },
+        "ml_lgbm_hourly": {
+          "1x": {
+            "directional_accuracy": 0.5235658855751674,
+            "exposure": 0.4023051904825304,
+            "fees_paid": 0.7405688411963,
+            "fills": 11501,
+            "max_drawdown": -0.9999999142052147,
+            "model_accuracy": {
+              "accuracy": 0.5393077542259189,
+              "predictions": 37270,
+              "share_up": 0.5054467400053663
+            },
+            "net_return": -0.9999999077469983,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.5230618253189402,
+                "exposure": 0.3758586849852797,
+                "fees_paid": 0.7405653235951436,
+                "fills": 8665,
+                "max_drawdown": -0.9999955360980767,
+                "model_accuracy": {
+                  "accuracy": 0.5433692259128056,
+                  "predictions": 28511,
+                  "share_up": 0.5060853705587317
+                },
+                "net_return": -0.9999951619852732,
+                "sharpe": -6.898475094142864
+              },
+              "holdout": {
+                "directional_accuracy": 0.5260874529055828,
+                "exposure": 0.5345890410958904,
+                "fees_paid": 0.727075330433766,
+                "fills": 2836,
+                "max_drawdown": -0.981309147868604,
+                "model_accuracy": {
+                  "accuracy": 0.5260874529055828,
+                  "predictions": 8759,
+                  "share_up": 0.5033679643794954
+                },
+                "net_return": -0.9809316409976608,
+                "sharpe": -11.600482089464515
+              }
+            },
+            "sharpe": -7.662230535256756
+          },
+          "2x": {
+            "directional_accuracy": 0.5235658855751674,
+            "exposure": 0.4023051904825304,
+            "fees_paid": 0.7845436905296255,
+            "fills": 11501,
+            "max_drawdown": -0.9999999999999971,
+            "model_accuracy": {
+              "accuracy": 0.5393077542259189,
+              "predictions": 37270,
+              "share_up": 0.5054467400053663
+            },
+            "net_return": -0.9999999999999971,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.5230618253189402,
+                "exposure": 0.3758586849852797,
+                "fees_paid": 0.784543690522014,
+                "fills": 8665,
+                "max_drawdown": -0.9999999999893147,
+                "model_accuracy": {
+                  "accuracy": 0.5433692259128056,
+                  "predictions": 28511,
+                  "share_up": 0.5060853705587317
+                },
+                "net_return": -0.9999999999891789,
+                "sharpe": -13.860848067135606
+              },
+              "holdout": {
+                "directional_accuracy": 0.5260874529055828,
+                "exposure": 0.5345890410958904,
+                "fees_paid": 0.7033855416466358,
+                "fills": 2836,
+                "max_drawdown": -0.9997329247000061,
+                "model_accuracy": {
+                  "accuracy": 0.5260874529055828,
+                  "predictions": 8759,
+                  "share_up": 0.5033679643794954
+                },
+                "net_return": -0.9997302422892659,
+                "sharpe": -22.988950876155382
+              }
+            },
+            "sharpe": -15.355042178561993
+          }
+        },
+        "ml_logreg_daily": {
+          "1x": {
+            "directional_accuracy": 0.4970518867924528,
+            "exposure": 0.4112824999524507,
+            "fees_paid": 0.3378502890743612,
+            "fills": 686,
+            "max_drawdown": -0.7617392938108116,
+            "model_accuracy": {
+              "accuracy": 0.509020618556701,
+              "predictions": 1552,
+              "share_up": 0.49677835051546393
+            },
+            "net_return": -0.6375732337188886,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.49531003948239266,
+                "exposure": 0.3828650980213159,
+                "fees_paid": 0.2564464758605249,
+                "fills": 515,
+                "max_drawdown": -0.7617392938108116,
+                "model_accuracy": {
+                  "accuracy": 0.5151515151515151,
+                  "predictions": 1188,
+                  "share_up": 0.4957912457912458
+                },
+                "net_return": -0.49542690448542903,
+                "sharpe": -0.21304120965376885
+              },
+              "holdout": {
+                "directional_accuracy": 0.5057654983445599,
+                "exposure": 0.5534246575342465,
+                "fees_paid": 0.16133205265496667,
+                "fills": 171,
+                "max_drawdown": -0.3727687679405115,
+                "model_accuracy": {
+                  "accuracy": 0.489010989010989,
+                  "predictions": 364,
+                  "share_up": 0.5
+                },
+                "net_return": -0.2817160298420128,
+                "sharpe": -0.75301986645278
+              }
+            },
+            "sharpe": -0.30381457344285207
+          },
+          "2x": {
+            "directional_accuracy": 0.4970518867924528,
+            "exposure": 0.4112824999524507,
+            "fees_paid": 0.43628126103183673,
+            "fills": 686,
+            "max_drawdown": -0.8943065403949066,
+            "model_accuracy": {
+              "accuracy": 0.509020618556701,
+              "predictions": 1552,
+              "share_up": 0.49677835051546393
+            },
+            "net_return": -0.8706151072876045,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.49531003948239266,
+                "exposure": 0.3828650980213159,
+                "fees_paid": 0.3697009998620774,
+                "fills": 515,
+                "max_drawdown": -0.833828803363849,
+                "model_accuracy": {
+                  "accuracy": 0.5151515151515151,
+                  "predictions": 1188,
+                  "share_up": 0.4957912457912458
+                },
+                "net_return": -0.7671395755130416,
+                "sharpe": -0.6494832920196003
+              },
+              "holdout": {
+                "directional_accuracy": 0.5057654983445599,
+                "exposure": 0.5534246575342465,
+                "fees_paid": 0.2859234724683252,
+                "fills": 171,
+                "max_drawdown": -0.4962420574369204,
+                "model_accuracy": {
+                  "accuracy": 0.489010989010989,
+                  "predictions": 364,
+                  "share_up": 0.5
+                },
+                "net_return": -0.44436718692127186,
+                "sharpe": -1.4658364609572838
+              }
+            },
+            "sharpe": -0.7869448420620835
+          }
+        },
+        "ml_logreg_hourly": {
+          "1x": {
+            "directional_accuracy": 0.5222154595252587,
+            "exposure": 0.4054434448523119,
+            "fees_paid": 0.7260796035858814,
+            "fills": 7825,
+            "max_drawdown": -0.9999746264001195,
+            "model_accuracy": {
+              "accuracy": 0.5374027367856185,
+              "predictions": 37270,
+              "share_up": 0.5054467400053663
+            },
+            "net_return": -0.9999708024118582,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.5215099162425543,
+                "exposure": 0.38010361275304105,
+                "fees_paid": 0.7257637354743681,
+                "fills": 5855,
+                "max_drawdown": -0.9996061517149013,
+                "model_accuracy": {
+                  "accuracy": 0.5409841815439654,
+                  "predictions": 28511,
+                  "share_up": 0.5060853705587317
+                },
+                "net_return": -0.999535160916291,
+                "sharpe": -4.308445424233299
+              },
+              "holdout": {
+                "directional_accuracy": 0.5257449480534307,
+                "exposure": 0.5321917808219178,
+                "fees_paid": 0.6795214141478465,
+                "fills": 1970,
+                "max_drawdown": -0.9382361452750781,
+                "model_accuracy": {
+                  "accuracy": 0.5257449480534307,
+                  "predictions": 8759,
+                  "share_up": 0.5033679643794954
+                },
+                "net_return": -0.9371877512777662,
+                "sharpe": -8.059703991981698
+              }
+            },
+            "sharpe": -4.9235619363735355
+          },
+          "2x": {
+            "directional_accuracy": 0.5222154595252587,
+            "exposure": 0.4054434448523119,
+            "fees_paid": 0.7614445516456917,
+            "fills": 7825,
+            "max_drawdown": -0.999999999776342,
+            "model_accuracy": {
+              "accuracy": 0.5374027367856185,
+              "predictions": 37270,
+              "share_up": 0.5054467400053663
+            },
+            "net_return": -0.9999999997694797,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.5215099162425543,
+                "exposure": 0.38010361275304105,
+                "fees_paid": 0.761444503590597,
+                "fills": 5855,
+                "max_drawdown": -0.9999999319922588,
+                "model_accuracy": {
+                  "accuracy": 0.5409841815439654,
+                  "predictions": 28511,
+                  "share_up": 0.5060853705587317
+                },
+                "net_return": -0.9999999293209609,
+                "sharpe": -9.159567336435888
+              },
+              "holdout": {
+                "directional_accuracy": 0.5257449480534307,
+                "exposure": 0.5321917808219178,
+                "fees_paid": 0.6799058894700392,
+                "fills": 1970,
+                "max_drawdown": -0.9967709228905793,
+                "model_accuracy": {
+                  "accuracy": 0.5257449480534307,
+                  "predictions": 8759,
+                  "share_up": 0.5033679643794954
+                },
+                "net_return": -0.9967384911714363,
+                "sharpe": -16.137800681845683
+              }
+            },
+            "sharpe": -10.313863201295419
+          }
+        },
+        "momentum_30d_daily": {
+          "1x": {
+            "directional_accuracy": 0.5043555995130858,
+            "exposure": 0.5446488008064363,
+            "fees_paid": 1.493573102125783,
+            "fills": 164,
+            "max_drawdown": -0.48240592894761647,
+            "net_return": 14.903092492246905,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.5056256704018988,
+                "exposure": 0.5626126845744802,
+                "fees_paid": 0.9749571011768642,
+                "fills": 130,
+                "max_drawdown": -0.48240592894761647,
+                "net_return": 15.349146599641696,
+                "sharpe": 1.4545716339741368
+              },
+              "holdout": {
+                "directional_accuracy": 0.49800205502911293,
+                "exposure": 0.4547945205479452,
+                "fees_paid": 0.0317212888017216,
+                "fills": 34,
+                "max_drawdown": -0.23292732674566452,
+                "net_return": -0.027283020840033645,
+                "sharpe": 0.019319808342278477
+              }
+            },
+            "sharpe": 1.289915635605573
+          },
+          "2x": {
+            "directional_accuracy": 0.5043555995130858,
+            "exposure": 0.5446488008064363,
+            "fees_paid": 2.5576562093001582,
+            "fills": 164,
+            "max_drawdown": -0.509755861773654,
+            "net_return": 11.431917475919482,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.5056256704018988,
+                "exposure": 0.5626126845744802,
+                "fees_paid": 1.7255722489145795,
+                "fills": 130,
+                "max_drawdown": -0.509755861773654,
+                "net_return": 12.450016845520397,
+                "sharpe": 1.368484830928262
+              },
+              "holdout": {
+                "directional_accuracy": 0.49800205502911293,
+                "exposure": 0.4547945205479452,
+                "fees_paid": 0.061864900984321736,
+                "fills": 34,
+                "max_drawdown": -0.25438541248073687,
+                "net_return": -0.07569502561180796,
+                "sharpe": -0.17989865816501713
+              }
+            },
+            "sharpe": 1.1938059749154821
+          }
+        },
+        "moving_average_crossover": {
+          "1x": {
+            "directional_accuracy": 0.49745130858186243,
+            "exposure": 0.5312779352188219,
+            "fees_paid": 1.8750109053308552,
+            "fills": 1267,
+            "max_drawdown": -0.7637359942721402,
+            "net_return": -0.20698599631437242,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.4982312800967661,
+                "exposure": 0.5342446995458384,
+                "fees_paid": 1.6511611353692186,
+                "fills": 1065,
+                "max_drawdown": -0.7097865060093227,
+                "net_return": 0.6160255818560474,
+                "sharpe": 0.4380459678921994
+              },
+              "holdout": {
+                "directional_accuracy": 0.49354949195113595,
+                "exposure": 0.5164383561643836,
+                "fees_paid": 0.13851870445301945,
+                "fills": 202,
+                "max_drawdown": -0.5440280543569536,
+                "net_return": -0.5092812808230236,
+                "sharpe": -2.2221376010731038
+              }
+            },
+            "sharpe": 0.11349949723226518
+          },
+          "2x": {
+            "directional_accuracy": 0.49745130858186243,
+            "exposure": 0.5312779352188219,
+            "fees_paid": 1.764213973558877,
+            "fills": 1267,
+            "max_drawdown": -0.9485052259523427,
+            "net_return": -0.8816747220333213,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.4982312800967661,
+                "exposure": 0.5342446995458384,
+                "fees_paid": 1.6850835526695784,
+                "fills": 1065,
+                "max_drawdown": -0.8834825781556893,
+                "net_return": -0.6734362622951993,
+                "sharpe": -0.29756572232409956
+              },
+              "holdout": {
+                "directional_accuracy": 0.49354949195113595,
+                "exposure": 0.5164383561643836,
+                "fees_paid": 0.24231233218193085,
+                "fills": 202,
+                "max_drawdown": -0.6623091745878689,
+                "net_return": -0.6376655938644373,
+                "sharpe": -3.207014280474302
+              }
+            },
+            "sharpe": -0.6480865432018243
+          }
+        }
+      }
+    },
+    "ETHUSDT": {
+      "candles": 52577,
+      "data_sha256": "c41ed7d7c14e88d3ce480d493a0a9fed317e0021860f687d71ec8532b4ccc05c",
+      "quality": {
+        "accepted_missing": 31,
+        "bad_ohlc": 0,
+        "duplicates": 0,
+        "end": "2025-12-31 23:00:00+00:00",
+        "missing_candles": 31,
+        "rows": 52577,
+        "sorted": true,
+        "start": "2020-01-01 00:00:00+00:00",
+        "unaccepted_missing": []
+      },
+      "results": {
+        "buy_and_hold": {
+          "1x": {
+            "directional_accuracy": 0.507322732805843,
+            "exposure": 0.9999809802765468,
+            "fees_paid": 0.001,
+            "fills": 1,
+            "max_drawdown": -0.813430141271089,
+            "net_return": 22.02463542807629,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.506812424401488,
+                "exposure": 0.9999771778077002,
+                "fees_paid": 0.001,
+                "fills": 1,
+                "max_drawdown": -0.813430141271089,
+                "net_return": 24.861533577123907,
+                "sharpe": 1.2035438172691098
+              },
+              "holdout": {
+                "directional_accuracy": 0.5098755565703847,
+                "exposure": 1.0,
+                "fees_paid": 0.0,
+                "fills": 0,
+                "max_drawdown": -0.6180322793414907,
+                "net_return": -0.10969566598158065,
+                "sharpe": 0.2020860562351805
+              }
+            },
+            "sharpe": 1.0527126508786242
+          },
+          "2x": {
+            "directional_accuracy": 0.507322732805843,
+            "exposure": 0.9999809802765468,
+            "fees_paid": 0.002,
+            "fills": 1,
+            "max_drawdown": -0.813430141271089,
+            "net_return": 21.990098440397194,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.506812424401488,
+                "exposure": 0.9999771778077002,
+                "fees_paid": 0.002,
+                "fills": 1,
+                "max_drawdown": -0.813430141271089,
+                "net_return": 24.822741237965886,
+                "sharpe": 1.2031810772818072
+              },
+              "holdout": {
+                "directional_accuracy": 0.5098755565703847,
+                "exposure": 1.0,
+                "fees_paid": 0.0,
+                "fills": 0,
+                "max_drawdown": -0.6180322793414907,
+                "net_return": -0.10969566598158054,
+                "sharpe": 0.20208605623517395
+              }
+            },
+            "sharpe": 1.0524039103595773
+          }
+        },
+        "dashboard_composite": {
+          "1x": {
+            "directional_accuracy": 0.48953895313451007,
+            "exposure": 0.5914943796717196,
+            "fees_paid": 5.474485925018199,
+            "fills": 2563,
+            "max_drawdown": -0.9445310338340597,
+            "net_return": -0.51629556253431,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.4889654700230504,
+                "exposure": 0.5872834744505557,
+                "fees_paid": 5.185764084458487,
+                "fills": 2134,
+                "max_drawdown": -0.8990892898909931,
+                "net_return": 0.00311885032310788,
+                "sharpe": 0.2947409433748693
+              },
+              "holdout": {
+                "directional_accuracy": 0.4924078091106291,
+                "exposure": 0.6125570776255708,
+                "fees_paid": 0.2878241600850331,
+                "fills": 429,
+                "max_drawdown": -0.6109857766928366,
+                "net_return": -0.5177994738012477,
+                "sharpe": -1.1009099815852814
+              }
+            },
+            "sharpe": 0.08017461217067998
+          },
+          "2x": {
+            "directional_accuracy": 0.48953895313451007,
+            "exposure": 0.5914943796717196,
+            "fees_paid": 3.777483734506414,
+            "fills": 2563,
+            "max_drawdown": -0.9973126911337042,
+            "net_return": -0.9896899083100873,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.4889654700230504,
+                "exposure": 0.5872834744505557,
+                "fees_paid": 3.7600253561035295,
+                "fills": 2134,
+                "max_drawdown": -0.9907115094496484,
+                "net_return": -0.9592823090121306,
+                "sharpe": -0.7906102446333041
+              },
+              "holdout": {
+                "directional_accuracy": 0.4924078091106291,
+                "exposure": 0.6125570776255708,
+                "fees_paid": 0.4287664152686327,
+                "fills": 429,
+                "max_drawdown": -0.7644649102264588,
+                "net_return": -0.7467908557736167,
+                "sharpe": -2.2956000558456564
+              }
+            },
+            "sharpe": -1.0214123185842936
+          }
+        },
+        "ml_lgbm_daily": {
+          "1x": {
+            "directional_accuracy": 0.4972611077297626,
+            "exposure": 0.41080700686612015,
+            "fees_paid": 0.37980243372090317,
+            "fills": 671,
+            "max_drawdown": -0.7875762819324069,
+            "model_accuracy": {
+              "accuracy": 0.5025773195876289,
+              "predictions": 1552,
+              "share_up": 0.5012886597938144
+            },
+            "net_return": -0.5558666154909815,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.49478512905949745,
+                "exposure": 0.378460414907456,
+                "fees_paid": 0.3038593947191356,
+                "fills": 497,
+                "max_drawdown": -0.7660714474715611,
+                "model_accuracy": {
+                  "accuracy": 0.5008417508417509,
+                  "predictions": 1188,
+                  "share_up": 0.5025252525252525
+                },
+                "net_return": -0.6229709028475355,
+                "sharpe": -0.20199297235664543
+              },
+              "holdout": {
+                "directional_accuracy": 0.5096472200022834,
+                "exposure": 0.5726027397260274,
+                "fees_paid": 0.20142487562719175,
+                "fills": 174,
+                "max_drawdown": -0.3577698543689223,
+                "model_accuracy": {
+                  "accuracy": 0.5082417582417582,
+                  "predictions": 364,
+                  "share_up": 0.49725274725274726
+                },
+                "net_return": 0.17798172041193472,
+                "sharpe": 0.5727397698131198
+              }
+            },
+            "sharpe": -0.04862005827839974
+          },
+          "2x": {
+            "directional_accuracy": 0.4972611077297626,
+            "exposure": 0.41080700686612015,
+            "fees_paid": 0.511559271416484,
+            "fills": 671,
+            "max_drawdown": -0.9050094378282459,
+            "model_accuracy": {
+              "accuracy": 0.5025773195876289,
+              "predictions": 1552,
+              "share_up": 0.5012886597938144
+            },
+            "net_return": -0.8378345607642805,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.49478512905949745,
+                "exposure": 0.378460414907456,
+                "fees_paid": 0.44875241739365185,
+                "fills": 497,
+                "max_drawdown": -0.8875754359642221,
+                "model_accuracy": {
+                  "accuracy": 0.5008417508417509,
+                  "predictions": 1188,
+                  "share_up": 0.5025252525252525
+                },
+                "net_return": -0.8212343136096344,
+                "sharpe": -0.5290559836568576
+              },
+              "holdout": {
+                "directional_accuracy": 0.5096472200022834,
+                "exposure": 0.5726027397260274,
+                "fees_paid": 0.3513361836436702,
+                "fills": 174,
+                "max_drawdown": -0.3952067787259108,
+                "model_accuracy": {
+                  "accuracy": 0.5082417582417582,
+                  "predictions": 364,
+                  "share_up": 0.49725274725274726
+                },
+                "net_return": -0.09286036649335816,
+                "sharpe": 0.10727027540147642
+              }
+            },
+            "sharpe": -0.4017308262247977
+          }
+        },
+        "ml_lgbm_hourly": {
+          "1x": {
+            "directional_accuracy": 0.5225578210590384,
+            "exposure": 0.3981779104931814,
+            "fees_paid": 0.7218966265137832,
+            "fills": 11957,
+            "max_drawdown": -0.9999999869334885,
+            "model_accuracy": {
+              "accuracy": 0.5381271800375638,
+              "predictions": 37270,
+              "share_up": 0.5040246847330292
+            },
+            "net_return": -0.9999999860942805,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.5212588721272565,
+                "exposure": 0.3741698427550951,
+                "fees_paid": 0.7218958564937664,
+                "fills": 9019,
+                "max_drawdown": -0.9999985747645583,
+                "model_accuracy": {
+                  "accuracy": 0.5409140331801761,
+                  "predictions": 28511,
+                  "share_up": 0.5022272105503139
+                },
+                "net_return": -0.9999984800661275,
+                "sharpe": -5.914576671092345
+              },
+              "holdout": {
+                "directional_accuracy": 0.5290558282909008,
+                "exposure": 0.5182648401826484,
+                "fees_paid": 0.5066141565291264,
+                "fills": 2938,
+                "max_drawdown": -0.9909378060866505,
+                "model_accuracy": {
+                  "accuracy": 0.5290558282909008,
+                  "predictions": 8759,
+                  "share_up": 0.5098755565703847
+                },
+                "net_return": -0.9908511023558417,
+                "sharpe": -8.380496487150534
+              }
+            },
+            "sharpe": -6.380310912795377
+          },
+          "2x": {
+            "directional_accuracy": 0.5225578210590384,
+            "exposure": 0.3981779104931814,
+            "fees_paid": 0.7867986824187585,
+            "fills": 11957,
+            "max_drawdown": -0.9999999999999998,
+            "model_accuracy": {
+              "accuracy": 0.5381271800375638,
+              "predictions": 37270,
+              "share_up": 0.5040246847330292
+            },
+            "net_return": -0.9999999999999998,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.5212588721272565,
+                "exposure": 0.3741698427550951,
+                "fees_paid": 0.7867986824176313,
+                "fills": 9019,
+                "max_drawdown": -0.9999999999980603,
+                "model_accuracy": {
+                  "accuracy": 0.5409140331801761,
+                  "predictions": 28511,
+                  "share_up": 0.5022272105503139
+                },
+                "net_return": -0.999999999998002,
+                "sharpe": -11.812599437641861
+              },
+              "holdout": {
+                "directional_accuracy": 0.5290558282909008,
+                "exposure": 0.5182648401826484,
+                "fees_paid": 0.5641885118227471,
+                "fills": 2938,
+                "max_drawdown": -0.9998898064562404,
+                "model_accuracy": {
+                  "accuracy": 0.5290558282909008,
+                  "predictions": 8759,
+                  "share_up": 0.5098755565703847
+                },
+                "net_return": -0.9998889507327792,
+                "sharpe": -16.10727302747486
+              }
+            },
+            "sharpe": -12.613503433761021
+          }
+        },
+        "ml_logreg_daily": {
+          "1x": {
+            "directional_accuracy": 0.4976985696895922,
+            "exposure": 0.46423341004621793,
+            "fees_paid": 0.3198670722930646,
+            "fills": 656,
+            "max_drawdown": -0.8372132488876779,
+            "model_accuracy": {
+              "accuracy": 0.5135309278350515,
+              "predictions": 1552,
+              "share_up": 0.5012886597938144
+            },
+            "net_return": -0.56426114733983,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.4959034164821873,
+                "exposure": 0.43709062692562245,
+                "fees_paid": 0.23641142970005774,
+                "fills": 479,
+                "max_drawdown": -0.8372132488876779,
+                "model_accuracy": {
+                  "accuracy": 0.5067340067340067,
+                  "predictions": 1188,
+                  "share_up": 0.5025252525252525
+                },
+                "net_return": -0.5418541484585917,
+                "sharpe": -0.08286114126207249
+              },
+              "holdout": {
+                "directional_accuracy": 0.5066788446169654,
+                "exposure": 0.6,
+                "fees_paid": 0.1821595509644464,
+                "fills": 177,
+                "max_drawdown": -0.42778348881912664,
+                "model_accuracy": {
+                  "accuracy": 0.5357142857142857,
+                  "predictions": 364,
+                  "share_up": 0.49725274725274726
+                },
+                "net_return": -0.048908003435698566,
+                "sharpe": 0.21476924307532355
+              }
+            },
+            "sharpe": -0.023748361351733617
+          },
+          "2x": {
+            "directional_accuracy": 0.4976985696895922,
+            "exposure": 0.46423341004621793,
+            "fees_paid": 0.4182778928708407,
+            "fills": 656,
+            "max_drawdown": -0.8985951587402321,
+            "model_accuracy": {
+              "accuracy": 0.5135309278350515,
+              "predictions": 1552,
+              "share_up": 0.5012886597938144
+            },
+            "net_return": -0.8372756967562829,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.4959034164821873,
+                "exposure": 0.43709062692562245,
+                "fees_paid": 0.3469941778221164,
+                "fills": 479,
+                "max_drawdown": -0.8741262270847829,
+                "model_accuracy": {
+                  "accuracy": 0.5067340067340067,
+                  "predictions": 1188,
+                  "share_up": 0.5025252525252525
+                },
+                "net_return": -0.7768223251587482,
+                "sharpe": -0.38036353377203147
+              },
+              "holdout": {
+                "directional_accuracy": 0.5066788446169654,
+                "exposure": 0.6,
+                "fees_paid": 0.31940343091856777,
+                "fills": 177,
+                "max_drawdown": -0.4413666281051408,
+                "model_accuracy": {
+                  "accuracy": 0.5357142857142857,
+                  "predictions": 364,
+                  "share_up": 0.49725274725274726
+                },
+                "net_return": -0.2708755328709991,
+                "sharpe": -0.2299060234611937
+              }
+            },
+            "sharpe": -0.349255179314736
+          }
+        },
+        "ml_logreg_hourly": {
+          "1x": {
+            "directional_accuracy": 0.5194385270846014,
+            "exposure": 0.3795766209559313,
+            "fees_paid": 0.7312868829033855,
+            "fills": 7487,
+            "max_drawdown": -0.9999892423182623,
+            "model_accuracy": {
+              "accuracy": 0.5337268580627851,
+              "predictions": 37270,
+              "share_up": 0.5040246847330292
+            },
+            "net_return": -0.9999872581368674,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.5182919871282835,
+                "exposure": 0.3499326745327156,
+                "fees_paid": 0.7311500292392882,
+                "fills": 5613,
+                "max_drawdown": -0.999799897819213,
+                "model_accuracy": {
+                  "accuracy": 0.5363543895338642,
+                  "predictions": 28511,
+                  "share_up": 0.5022272105503139
+                },
+                "net_return": -0.9997365994739005,
+                "sharpe": -3.6631184893457296
+              },
+              "holdout": {
+                "directional_accuracy": 0.5251741066331773,
+                "exposure": 0.5278538812785388,
+                "fees_paid": 0.5195648851725831,
+                "fills": 1874,
+                "max_drawdown": -0.9521075801274491,
+                "model_accuracy": {
+                  "accuracy": 0.5251741066331773,
+                  "predictions": 8759,
+                  "share_up": 0.5098755565703847
+                },
+                "net_return": -0.9516255213256938,
+                "sharpe": -5.343194650503932
+              }
+            },
+            "sharpe": -3.984589670625754
+          },
+          "2x": {
+            "directional_accuracy": 0.5194385270846014,
+            "exposure": 0.3795766209559313,
+            "fees_paid": 0.8269039732855474,
+            "fills": 7487,
+            "max_drawdown": -0.999999999841317,
+            "model_accuracy": {
+              "accuracy": 0.5337268580627851,
+              "predictions": 37270,
+              "share_up": 0.5040246847330292
+            },
+            "net_return": -0.9999999998328898,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.5182919871282835,
+                "exposure": 0.3499326745327156,
+                "fees_paid": 0.8269039407596728,
+                "fills": 5613,
+                "max_drawdown": -0.9999999469490903,
+                "model_accuracy": {
+                  "accuracy": 0.5363543895338642,
+                  "predictions": 28511,
+                  "share_up": 0.5022272105503139
+                },
+                "net_return": -0.999999942401462,
+                "sharpe": -7.48442754701393
+              },
+              "holdout": {
+                "directional_accuracy": 0.5251741066331773,
+                "exposure": 0.5278538812785388,
+                "fees_paid": 0.5646996585961674,
+                "fills": 1874,
+                "max_drawdown": -0.9971215386460408,
+                "model_accuracy": {
+                  "accuracy": 0.5251741066331773,
+                  "predictions": 8759,
+                  "share_up": 0.5098755565703847
+                },
+                "net_return": -0.9970987071492732,
+                "sharpe": -10.357455596375678
+              }
+            },
+            "sharpe": -8.027272887842924
+          }
+        },
+        "momentum_30d_daily": {
+          "1x": {
+            "directional_accuracy": 0.5053446439440049,
+            "exposure": 0.5330848089468779,
+            "fees_paid": 2.875836624110371,
+            "fills": 148,
+            "max_drawdown": -0.5280163368077784,
+            "net_return": 46.347386222744625,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.5059223589017962,
+                "exposure": 0.565168770112057,
+                "fees_paid": 2.1667390641771984,
+                "fills": 130,
+                "max_drawdown": -0.5280163368077784,
+                "net_return": 22.857993075827107,
+                "sharpe": 1.3431063307617834
+              },
+              "holdout": {
+                "directional_accuracy": 0.5024546181070898,
+                "exposure": 0.3726027397260274,
+                "fees_paid": 0.029721592997343508,
+                "fills": 18,
+                "max_drawdown": -0.2631646919511863,
+                "net_return": 0.9845502541752746,
+                "sharpe": 1.9141425689737668
+              }
+            },
+            "sharpe": 1.395988324635959
+          },
+          "2x": {
+            "directional_accuracy": 0.5053446439440049,
+            "exposure": 0.5330848089468779,
+            "fees_paid": 5.019604551136099,
+            "fills": 148,
+            "max_drawdown": -0.5308425799331467,
+            "net_return": 36.91281675376256,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.5059223589017962,
+                "exposure": 0.565168770112057,
+                "fees_paid": 3.870338853157051,
+                "fills": 130,
+                "max_drawdown": -0.5308425799331467,
+                "net_return": 18.627349159448915,
+                "sharpe": 1.2792464700605635
+              },
+              "holdout": {
+                "directional_accuracy": 0.5024546181070898,
+                "exposure": 0.3726027397260274,
+                "fees_paid": 0.0585543003613289,
+                "fills": 18,
+                "max_drawdown": -0.2719626268908033,
+                "net_return": 0.9316320530992712,
+                "sharpe": 1.846003942325516
+              }
+            },
+            "sharpe": 1.3322539359369112
+          }
+        },
+        "moving_average_crossover": {
+          "1x": {
+            "directional_accuracy": 0.4974132684114425,
+            "exposure": 0.526637122696236,
+            "fees_paid": 5.5767500376828725,
+            "fills": 1237,
+            "max_drawdown": -0.8017424263343038,
+            "net_return": 1.8559633913850568,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.49889312367346006,
+                "exposure": 0.5301138827395759,
+                "fees_paid": 4.868499315482518,
+                "fills": 1028,
+                "max_drawdown": -0.7801074371255647,
+                "net_return": 4.238786744911348,
+                "sharpe": 0.8762358171731307
+              },
+              "holdout": {
+                "directional_accuracy": 0.49001027514556456,
+                "exposure": 0.5092465753424658,
+                "fees_paid": 0.13519365392918656,
+                "fills": 209,
+                "max_drawdown": -0.5734810360592746,
+                "net_return": -0.4548425942019546,
+                "sharpe": -1.0458523911446838
+              }
+            },
+            "sharpe": 0.5939942869855483
+          },
+          "2x": {
+            "directional_accuracy": 0.4974132684114425,
+            "exposure": 0.526637122696236,
+            "fees_paid": 4.965833218768288,
+            "fills": 1237,
+            "max_drawdown": -0.944381133842512,
+            "net_return": -0.5542286606699702,
+            "periods": {
+              "development": {
+                "directional_accuracy": 0.49889312367346006,
+                "exposure": 0.5301138827395759,
+                "fees_paid": 4.703248836485172,
+                "fills": 1028,
+                "max_drawdown": -0.8775801439057087,
+                "net_return": 0.1191228758576044,
+                "sharpe": 0.31732375200727436
+              },
+              "holdout": {
+                "directional_accuracy": 0.49001027514556456,
+                "exposure": 0.5092465753424658,
+                "fees_paid": 0.23463409420694065,
+                "fills": 209,
+                "max_drawdown": -0.6310211953902083,
+                "net_return": -0.6016779310418197,
+                "sharpe": -1.701445207751719
+              }
+            },
+            "sharpe": 0.021418622299755257
+          }
+        }
+      }
+    }
+  }
+}

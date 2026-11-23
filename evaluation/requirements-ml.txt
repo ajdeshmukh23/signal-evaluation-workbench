@@ -2,4 +2,3 @@
 -r requirements.txt
 scikit-learn>=1.5
 lightgbm>=4.5
-torch>=2.5        # LSTM stretch goal; uses Apple MPS backend on arm64

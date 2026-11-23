@@ -100,6 +100,19 @@ REGISTRY = {
     "momentum_90d_daily": _daily(_tsmom(90 * DAY)),
     "momentum_180d_daily": _daily(_tsmom(180 * DAY)),
 }
+
+
+def _ml(model, kind):
+    def f(df, fw):
+        from . import ml          # scikit-learn and LightGBM are only needed for these strategies
+        return ml.target(df, model, kind)
+    return f
+
+
+# Version 2: machine-learning signals with walk-forward training (signal_eval/ml.py).
+ML_STRATEGIES = ("ml_logreg_daily", "ml_lgbm_daily", "ml_logreg_hourly", "ml_lgbm_hourly")
+REGISTRY.update({name: _ml(name.split("_")[1], name.split("_")[2]) for name in ML_STRATEGIES})
+RULE_STRATEGIES = tuple(k for k in REGISTRY if k not in ML_STRATEGIES)
 STRATEGIES = tuple(REGISTRY)
 
 
@@ -150,6 +163,9 @@ def run(df: pd.DataFrame, target: pd.Series, fee_bps: float, slippage_bps: float
         equity[t] = cash + units * closes[t]
 
     ledger = pd.DataFrame(fills, columns=["signal_time", "fill_time", "side", "price", "fee", "units", "cash"])
+    if ledger.empty:                                   # keep column types usable when nothing traded
+        ledger = ledger.astype({"signal_time": times.dtype, "fill_time": times.dtype, "price": float,
+                                "fee": float, "units": float, "cash": float})
     check_fills(ledger)
     return Result(pd.Series(equity, index=times), pd.Series(position, index=times), target, ledger)
 
