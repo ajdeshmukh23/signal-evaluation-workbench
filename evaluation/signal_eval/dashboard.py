@@ -155,7 +155,9 @@ th:first-child, td:first-child { text-align: left; }
 th { color: var(--muted); font-weight: 600; font-size: 12px; }
 .neg { color: var(--neg); } .pos { color: var(--pos); }
 .scroll { overflow-x: auto; }
-.two { display: grid; grid-template-columns: 2.2fr 1fr; gap: 12px; }
+.two { display: grid; grid-template-columns: 1fr; gap: 0; }
+dl { grid-template-columns: repeat(2, auto 1fr) !important; }
+@media (max-width: 700px) { dl { grid-template-columns: auto 1fr !important; } }
 dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; margin: 0; }
 dt { color: var(--muted); white-space: nowrap; } dd { margin: 0; font-variant-numeric: tabular-nums; }
 .hash { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
@@ -188,7 +190,12 @@ dt { color: var(--muted); white-space: nowrap; } dd { margin: 0; font-variant-nu
 <script>
 const D = JSON.parse(document.getElementById("data").textContent);
 const KEYS = Object.keys(D.labels);
-const COLOR = Object.fromEntries(KEYS.map((k, i) => [k, k === "buy_and_hold" ? "var(--s3)" : `var(--s${[0,1,2,4,5,6,7,8,9][i % 9]})`]));
+const PALETTE = [0, 2, 1, 4, 5, 6, 7, 8, 9].map(i => `var(--s${i})`);
+let COLOR = {};
+function assignColors() {   // distinct colours for the strategies currently shown; buy and hold is always green
+  COLOR = {}; let i = 0;
+  for (const k of KEYS) COLOR[k] = k === "buy_and_hold" ? "var(--s3)" : state.visible.has(k) ? PALETTE[i++ % PALETTE.length] : "var(--line)";
+}
 const PERIODS = ["full", ...Object.keys(D.periods || {})];
 const state = { sym: Object.keys(D.symbols)[0], cost: "1x", log: true, period: "full", visible: null };
 
@@ -266,6 +273,7 @@ function drawdown(v) { let peak = -Infinity; return v.map(x => { peak = Math.max
 function render() {
   const S = D.symbols[state.sym], ser = D.series[state.sym];
   if (!state.visible) state.visible = defaultVisible(S);
+  assignColors();
   document.getElementById("sub").textContent =
     `${D.name} · ${D.period[0]} to ${D.period[1]} · ${D.interval} candles · ${KEYS.length} strategies · fee ${D.fee_bps} bps + slippage ${D.slippage_bps} bps per side at 1× costs`;
   const reset = () => { state.visible = null; };
@@ -305,11 +313,11 @@ function render() {
     b.innerHTML = `<span class="dot" style="background:${COLOR[k]}"></span>${D.labels[k]}`;
     b.onclick = () => { state.visible.has(k) ? state.visible.delete(k) : state.visible.add(k); render(); }; leg.appendChild(b); }
 
-  let t = "<tr><th>#</th><th style='text-align:left'>Strategy</th><th>Net return</th><th>vs buy and hold</th><th>Sharpe</th><th>Max drawdown</th><th>Dir. accuracy</th><th>Fills</th><th>Exposure</th><th title='Total fees as a multiple of the starting balance of 1.0'>Fees (×start)</th></tr>";
+  let t = "<tr><th>#</th><th style='text-align:left'>Strategy</th><th>Net return</th><th title='Net return minus buy and hold, in percentage points'>vs buy and hold</th><th>Sharpe</th><th>Max drawdown</th><th>Dir. accuracy</th><th>Fills</th><th>Exposure</th><th title='Total fees as a multiple of the starting balance of 1.0'>Fees (×start)</th></tr>";
   KEYS.slice().sort((a, b) => (M(b, S).net_return ?? -1e9) - (M(a, S).net_return ?? -1e9)).forEach((k, i) => { const m = M(k, S);
     const diff = m.net_return == null || bh.net_return == null ? null : m.net_return - bh.net_return;
     t += `<tr class="${k === "buy_and_hold" ? "bh" : ""}"><td>${i + 1}</td><td style="text-align:left"><span class="dot" style="background:${COLOR[k]}"></span> ${D.labels[k]}</td>
-      <td class="${cls(m.net_return)}">${pct(m.net_return)}</td><td class="${cls(diff)}">${k === "buy_and_hold" ? "–" : pct(diff)}</td>
+      <td class="${cls(m.net_return)}">${pct(m.net_return)}</td><td class="${cls(diff)}">${k === "buy_and_hold" || diff == null ? "–" : (diff >= 0 ? "+" : "") + (diff * 100).toFixed(1) + " pp"}</td>
       <td>${num(m.sharpe)}</td><td>${pct(m.max_drawdown)}</td><td>${(m.directional_accuracy * 100).toFixed(1)}%</td>
       <td>${m.fills.toLocaleString("en-US")}</td><td>${(m.exposure * 100).toFixed(0)}%</td><td>${num(m.fees_paid, 3)}</td></tr>`; });
   document.getElementById("metrics").innerHTML = t;

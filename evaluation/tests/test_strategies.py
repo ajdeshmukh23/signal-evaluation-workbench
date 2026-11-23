@@ -138,3 +138,32 @@ def test_empty_window_rejected(run_result):
     df, res = run_result
     with pytest.raises(ValueError, match="no candles"):
         bt.metrics(df, res, "2030-01-01", "2030-02-01")
+
+
+# ---------- periods in run configurations ----------
+
+def test_run_config_periods(tmp_path):
+    from signal_eval import run
+    from test_run import SYM, config, write_cache
+    write_cache(tmp_path)
+    periods = {"jan": {"start": "2024-01-01", "end": "2024-01-31 23:00"}, "feb": {"start": "2024-02-01", "end": "2024-02-29 23:00"}}
+    out = run.evaluate(config(periods=periods), offline=True, raw_dir=tmp_path)
+    for strategy, per in out["symbols"][SYM]["results"].items():
+        m = per["1x"]
+        jan, feb = m["periods"]["jan"], m["periods"]["feb"]
+        assert (1 + jan["net_return"]) * (1 + feb["net_return"]) == pytest.approx(1 + m["net_return"], rel=1e-12), strategy
+        assert jan["fills"] + feb["fills"] == m["fills"], strategy
+    assert "jan" in run.report_markdown(out)
+
+
+@pytest.mark.parametrize("periods, message", [
+    ({"a": {"start": "2024-01-01"}}, "map a name"),
+    ({"a": "2024"}, "map a name"),
+    ({"a": {"start": "2024-02-01", "end": "2024-01-01"}}, "starts after"),
+    ({"a": {"start": "not a date", "end": "2024-01-01"}}, "invalid date"),
+])
+def test_invalid_periods_rejected(periods, message):
+    from signal_eval import run
+    from test_run import config
+    with pytest.raises(run.ConfigError, match=message):
+        run.validate_config(config(periods=periods))

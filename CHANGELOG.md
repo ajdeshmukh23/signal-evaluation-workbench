@@ -6,6 +6,17 @@ All notable changes are listed here. Format based on [Keep a Changelog](https://
 
 Nothing yet.
 
+## [1.2.0] — 2026-11-23
+
+### Added
+- 19 more strategies (#18): each dashboard indicator traded on its own; SMA crosses (20d/50d, 50d/200d), trend filters (above SMA 50d/100d/200d), Donchian breakouts (20d/10d, 55d/20d) and time-series momentum (30d/90d/180d) with once-a-day decisions. 23 in total.
+- Metrics for a date window and named `periods` in run configurations (e.g. development and held-out).
+- Dashboard: period selector, every strategy ranked against buy-and-hold, toggleable legend with distinct colours for the shown lines.
+- Pre-registered strategy search (`docs/STRATEGY_SEARCH.md`): selection on 2020–2024, one held-out test on 2025. Result: 30-day momentum beat buy-and-hold in 2025 on both coins at 1× costs (not on BTC at 2×). Evidence in `evidence/strategy-search/`.
+
+### Fixed
+- Period dates without a time zone are treated as UTC (previously raised a comparison error; found by a new test).
+
 ## [1.1.0] — 2026-11-22
 
 ### Added

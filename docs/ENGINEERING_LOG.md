@@ -69,3 +69,13 @@ No project code changed and no additional tests, commits, remotes, data download
 **Testing.** 10 new tests (96 in total, all passing). Checked by hand in a browser at desktop and phone widths, in light and dark mode: symbol, cost and scale controls, hover tooltip, figures against `results.json`, no console errors. Two defects were found and fixed before release: a quoting error that stopped the page script (now covered by a test that parses the script with Node) and an unescaped run name in the page title (found by the escaping test).
 
 **Assistance.** Anthropic Claude wrote the dashboard and tests with the student.
+
+## November 23 2026 more strategies and strategy search (v1.2.0)
+
+**Work.** Issue #18 on branch `feat/more-strategies`: 19 new rule-based strategies, window metrics and named periods, and a multi-strategy dashboard. The search protocol (`docs/STRATEGY_SEARCH.md`) and development config were committed and pushed before any new strategy was run (commit `b3d3e56`); the development ranking and frozen selection were pushed before the 2025 run (commit `ae20a2c`).
+
+**Testing.** 154 tests pass: hand-worked examples for each new rule family, once-a-day fills only at 00:00, prefix invariance for all 23 strategies, window metrics that compound exactly to the full period, and the independent real-data equity check for every strategy. The Version 1 result hash is unchanged. A new test found that time-zone-less period dates raised an error; fixed.
+
+**Result.** 30-day momentum (daily) beat buy-and-hold in the held-out 2025 year on both coins at 1× costs, but not on BTC at 2× costs; caveats in the search document. A wrong sentence in the development write-up was corrected in place with a dated note.
+
+**Assistance.** Anthropic Claude wrote the code, tests and analysis with the student.

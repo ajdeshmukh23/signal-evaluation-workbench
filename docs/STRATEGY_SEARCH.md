@@ -78,10 +78,38 @@ Run `config/runs/strategy_search_dev.json`, result SHA-256 `f7e48e42…b316`. Ev
 | indicator_macd | −95.7% | −86.7% | −0.83 | −97.6% / −94.6% | 6,714 |
 | indicator_stochastic | −88.3% | −98.5% | −0.87 | −92.8% / −99.1% | 4,048 |
 
-**Development finding.** No strategy beat buy-and-hold on net return on both coins. 30-day momentum beat it on BTC (+1,535% against +1,202%) but not on ETH (+2,286% against +2,486%). It had a higher Sharpe ratio and a much smaller worst drawdown on both coins. Every hourly dashboard-indicator strategy traded thousands of times and lost most of its value at 2× costs.
+**Development finding.** No strategy beat buy-and-hold on net return on both coins. 30-day momentum beat it on BTC (+1,535% against +1,202%) but not on ETH (+2,286% against +2,486%). It had a higher Sharpe ratio and a much smaller worst drawdown on both coins. The hourly dashboard-indicator strategies traded hundreds to thousands of times; at 2× costs most of them lost most of their value (the exceptions were MA cross alone and volume alone, which lost on BTC and gained on ETH).
+
+*Correction, 2026-11-23:* the first version of this paragraph said that every hourly indicator strategy lost most of its value at 2× costs. That was wrong for MA cross alone and volume alone. The selection below was not affected.
 
 **Selection (applying the rules above, unchanged):**
 - **S1, most profitable:** `momentum_30d_daily` (average +1,910.4%).
 - **S2, best Sharpe:** `momentum_30d_daily` again (1.40), so the next-highest average Sharpe is also taken: `above_sma_200d_daily` (1.26).
 
 The held-out run tests `momentum_30d_daily`, `above_sma_200d_daily`, `buy_and_hold` and `dashboard_composite`.
+
+### Step 2: held-out year, 2025 (run once, 2026-11-23, after the selection above was pushed in commit `ae20a2c`)
+
+Run `config/runs/strategy_search_holdout.json`, result SHA-256 `318a1208…89d8`, reproduced with `--verify`. Evidence in `evidence/strategy-search/holdout_*`.
+
+| Strategy | Costs | BTC 2025 | ETH 2025 | Sharpe (BTC / ETH) | Worst drawdown (BTC / ETH) | Fills |
+|---|---|---:|---:|---|---|---:|
+| momentum_30d_daily (S1) | 1× | −2.7% | **+98.5%** | 0.02 / 1.91 | −23.3% / −26.3% | 52 |
+| momentum_30d_daily (S1) | 2× | −7.6% | +93.2% | −0.18 / 1.85 | −25.4% / −27.2% | 52 |
+| above_sma_200d_daily (S2) | 1× | −17.7% | +2.3% | −0.36 / 0.27 | −34.5% / −37.2% | 28 |
+| **buy_and_hold** | 1× | **−6.3%** | **−11.0%** | 0.08 / 0.20 | −34.8% / −61.8% | 0 |
+| dashboard_composite | 1× | −57.2% | −51.8% | −2.32 / −1.10 | −60.4% / −61.1% | 878 |
+
+**Result.** By the pre-registered test, **30-day momentum (daily) beat buy-and-hold in the held-out year on both coins at 1× costs**: −2.7% against −6.3% on BTC, and +98.5% against −11.0% on ETH, with a smaller worst drawdown on both. The 200-day trend filter did not: it lost more than buy-and-hold on BTC.
+
+Over the whole of 2020–2025 at 1× costs, 30-day momentum returned +1,490% on BTC (buy-and-hold +1,120%) and +4,635% on ETH (+2,203%). Its worst drawdown was about half of buy-and-hold's (−48% / −53% against −77% / −81%), and it was in the market about 54% of the time.
+
+## How much to trust this
+
+- **The BTC margin is small and depends on costs.** At 2× costs, momentum lost 7.6% on BTC in 2025 against buy-and-hold's 6.3%, so it no longer beat it there. Its BTC Sharpe ratio in 2025 (0.02) was also below buy-and-hold's (0.08).
+- **One held-out year, two coins.** Most of the held-out advantage comes from ETH in a single year. That is far too little to show the edge will continue.
+- **Development results were mixed.** In 2020–2024 momentum lost to buy-and-hold on ETH; it was chosen for its average, not for beating the benchmark everywhere.
+- **Multiple testing.** 22 strategies were compared. The held-out year reduces, but does not remove, the chance that the winner was lucky.
+- **What it reliably did** in every period on both coins was cut the worst drawdown sharply: it stays out of the market during long declines.
+
+**Conclusion.** Among the 23 strategies, a simple once-a-day 30-day momentum rule was the only one that was more profitable than buy-and-hold over 2020–2025 and also in the untouched 2025 year (at normal costs). The evidence is suggestive, not conclusive. It is a research result from a simulation, not investment advice.

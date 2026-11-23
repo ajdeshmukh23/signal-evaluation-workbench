@@ -1,0 +1,4 @@
+$ python -m signal_eval.run ../config/runs/strategy_search_holdout.json --offline --verify   (2026-11-22 18:38 CST)
+Reproduced: result SHA-256 318a1208bcd97b6b4e6005481e969b8984a73d1cec297c2471508999ab3389d8 matches <repo>/results/strategy_search_holdout/results.json
+$ python -m signal_eval.run ../config/runs/strategy_search_dev.json --offline --verify
+Reproduced: result SHA-256 f7e48e4204c11cb9acc5afed8c070e2dde08fc4c7b2634132ff27eec2258b316 matches <repo>/results/strategy_search_dev/results.json
